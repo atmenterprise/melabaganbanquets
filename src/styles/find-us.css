@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Reach Us & Proximity Redesign
+   ========================================================================== */
+#findus {
+  padding: 100px 0 !important;
+  background-color: #7D1424 !important;
+  color: #FFFCF5 !important;
+  position: relative !important;
+}
+
+#findus::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: radial-gradient(circle at 50% 20%, rgba(255, 252, 245, 0.04) 0%, transparent 60%) !important;
+  pointer-events: none !important;
+}
+
+#findus .section-heading {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(32px, 4.5vw, 44px) !important;
+  font-weight: 800 !important;
+  color: #FFFCF5 !important;
+  /*text-transform: uppercase !important;*/
+  margin-bottom: 5px !important;
+  letter-spacing: 0.5px !important;
+}
+
+.reachus-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1.2fr !important;
+  gap: 30px !important;
+  margin-bottom: 50px !important;
+}
+
+.reachus-card {
+  background: rgba(30, 5, 10, 0.4) !important;
+  border: 1px solid rgba(255, 252, 245, 0.15) !important;
+  border-radius: 24px !important;
+  padding: 35px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+  box-sizing: border-box !important;
+  transition: all 0.35s ease !important;
+}
+
+.reachus-card:hover {
+  background: rgba(30, 5, 10, 0.55) !important;
+  border-color: rgba(230, 200, 117, 0.35) !important;
+  transform: translateY(-5px) !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+}
+
+.reachus-card-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 25px !important;
+}
+
+.reachus-header-icon {
+  color: #E6C875 !important;
+  font-size: 24px !important;
+}
+
+.reachus-card-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #FFFCF5 !important;
+  margin: 0 !important;
+}
+
+.reachus-address-text {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  color: rgba(255, 252, 245, 0.9) !important;
+  margin-bottom: 30px !important;
+  text-align: left !important;
+}
+
+.reachus-quick-contacts {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.reachus-contact-link {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #E6C875 !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  transition: all 0.3s ease !important;
+  width: fit-content !important;
+}
+
+.reachus-contact-link:hover {
+  color: #FFFCF5 !important;
+  transform: translateX(4px) !important;
+}
+
+.reachus-map-wrapper {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 252, 245, 0.1) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  height: 220px !important;
+  transition: all 0.3s ease !important;
+}
+
+.reachus-map-wrapper:hover {
+  border-color: rgba(230, 200, 117, 0.3) !important;
+}
+
+.reachus-map-wrapper iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  display: block !important;
+}
+
+.proximity-section-header {
+  margin-top: 50px !important;
+  margin-bottom: 35px !important;
+}
+
+.proximity-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #FFFCF5 !important;
+  margin: 0 0 10px 0 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.proximity-divider {
+  width: 60px !important;
+  height: 2px !important;
+  background-color: #E6C875 !important;
+  margin: 0 auto !important;
+}
+
+.proximity-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 30px !important;
+}
+
+.proximity-card {
+  background: rgba(30, 5, 10, 0.25) !important;
+  border: 1px solid rgba(255, 252, 245, 0.08) !important;
+  border-radius: 20px !important;
+  padding: 30px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+  box-sizing: border-box !important;
+  transition: all 0.35s ease !important;
+}
+
+.proximity-card:hover {
+  background: rgba(30, 5, 10, 0.4) !important;
+  border-color: rgba(230, 200, 117, 0.25) !important;
+  transform: translateY(-5px) !important;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.2) !important;
+}
+
+.proximity-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+.proximity-list li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 15px !important;
+  text-align: left !important;
+}
+
+.proximity-icon-box {
+  width: 36px !important;
+  height: 36px !important;
+  background: rgba(230, 200, 117, 0.12) !important;
+  border: 1px solid rgba(230, 200, 117, 0.25) !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #E6C875 !important;
+  font-size: 18px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  transition: all 0.3s ease !important;
+}
+
+.proximity-card:hover .proximity-icon-box {
+  background: rgba(230, 200, 117, 0.25) !important;
+  transform: scale(1.05) rotate(5deg) !important;
+}
+
+.proximity-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.proximity-label {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #FFFCF5 !important;
+}
+
+.proximity-detail {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 13px !important;
+  color: rgba(255, 252, 245, 0.75) !important;
+  font-weight: 400 !important;
+}
+
+@media (max-width: 900px) {
+  .reachus-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .proximity-row {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .testimonial-card {
+    padding: 30px 20px !important;
+    max-width: 100% !important;
+  }
+  #findus {
+    padding: 60px 0 !important;
+  }
+}

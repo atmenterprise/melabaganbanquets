@@ -1,21 +1,10 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../config';
-import { useModal } from '../context/ModalContext';
+import { useUi } from '../context/uiContext';
+import SectionLink from './common/SectionLink';
 
 export default function Footer() {
-  const { openModal } = useModal();
-
-  // Helper to handle smooth scroll to hash sections on homepage
-  const handleHashLink = (e, hash) => {
-    if (window.location.pathname === '/') {
-      e.preventDefault();
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
+  const { openModal } = useUi();
 
   return (
     <footer className="footer-premium">
@@ -26,8 +15,10 @@ export default function Footer() {
             <h3 className="footer-brand-title">{siteConfig.title.toUpperCase()}</h3>
             <p className="footer-tagline">Where luxury meets celebration</p>
             <p className="footer-address">
-              426/1 & 426/2 Dum Dum Road,<br />
-              Melabagan Estate, Bagjolla,<br />
+              426/1 & 426/2 Dum Dum Road,
+              <br />
+              Melabagan Estate, Bagjolla,
+              <br />
               Dum Dum, Kolkata - 700 074
             </p>
           </div>
@@ -37,10 +28,12 @@ export default function Footer() {
             <h4 className="footer-col-title">Navigation</h4>
             <ul className="footer-links">
               <li>
-                <Link to="/" onClick={(e) => handleHashLink(e, '#page-top')}>Home</Link>
+                <SectionLink hash="#page-top" to="/">
+                  Home
+                </SectionLink>
               </li>
               <li>
-                <a href="#about" onClick={(e) => handleHashLink(e, '#about')}>About Us</a>
+                <SectionLink hash="#about">About Us</SectionLink>
               </li>
               <li>
                 <Link to="/photogallery">Photo Gallery</Link>
@@ -49,13 +42,13 @@ export default function Footer() {
                 <Link to="/videogallery">Video Gallery</Link>
               </li>
               <li>
-                <a href="#features" onClick={(e) => handleHashLink(e, '#features')}>Features</a>
+                <SectionLink hash="#features">Features</SectionLink>
               </li>
               <li>
-                <a href="#findus" onClick={(e) => handleHashLink(e, '#findus')}>Location</a>
+                <SectionLink hash="#findus">Location</SectionLink>
               </li>
               <li>
-                <a href="#contact" onClick={(e) => handleHashLink(e, '#contact')}>Contact Us</a>
+                <SectionLink hash="#contact">Contact Us</SectionLink>
               </li>
             </ul>
           </div>
@@ -65,22 +58,48 @@ export default function Footer() {
             <h4 className="footer-col-title">Info & Policies</h4>
             <ul className="footer-links">
               <li>
-                <a href="#" onClick={(e) => { e.preventDefault(); openModal('disclaimer'); }}>Disclaimer</a>
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openModal('disclaimer');
+                  }}
+                >
+                  Disclaimer
+                </a>
               </li>
               <li>
-                <a href="#" onClick={(e) => { e.preventDefault(); openModal('privacy'); }}>Privacy Policy</a>
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openModal('privacy');
+                  }}
+                >
+                  Privacy Policy
+                </a>
               </li>
               <li>
-                <a href="#" onClick={(e) => { e.preventDefault(); openModal('faq'); }}>FAQs</a>
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openModal('faq');
+                  }}
+                >
+                  FAQs
+                </a>
               </li>
               <li>
-                <a href="#" id="open_preferences_center">Cookie Preferences</a>
+                <a href="#" id="open_preferences_center">
+                  Cookie Preferences
+                </a>
               </li>
               <li>
-                <a href="#contact" onClick={(e) => handleHashLink(e, '#contact')}>Submit Feedback</a>
+                <SectionLink hash="#contact">Submit Feedback</SectionLink>
               </li>
               <li>
-                <a href="#contact" onClick={(e) => handleHashLink(e, '#contact')}>Complaints & Escalation</a>
+                <SectionLink hash="#contact">Complaints & Escalation</SectionLink>
               </li>
             </ul>
           </div>
@@ -90,11 +109,11 @@ export default function Footer() {
             <h4 className="footer-col-title">Get In Touch</h4>
             <p className="footer-contact-item">
               <i className="bi bi-telephone-fill"></i>
-              <a href={`tel:${siteConfig.phone_main}`}>{siteConfig.phone_main}</a>
+              <a href={`tel:${siteConfig.phoneMain}`}>{siteConfig.phoneMain}</a>
             </p>
             <p className="footer-contact-item">
               <i className="bi bi-telephone-fill"></i>
-              <a href={`tel:${siteConfig.phone_alt}`}>{siteConfig.phone_alt}</a>
+              <a href={`tel:${siteConfig.phoneAlt}`}>{siteConfig.phoneAlt}</a>
             </p>
             <p className="footer-contact-item">
               <i className="bi bi-envelope-fill"></i>
@@ -102,20 +121,46 @@ export default function Footer() {
             </p>
             <p className="footer-contact-item">
               <i className="bi bi-calendar-check-fill"></i>
-              <a href={siteConfig.calendy_url} target="_blank" rel="noopener noreferrer">Book Site Tour</a>
+              <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer">
+                Book Site Tour
+              </a>
             </p>
-            
+
             <div className="footer-social-icons">
-              <a href={siteConfig.facebook_url} className="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <a
+                href={siteConfig.facebookUrl}
+                className="social-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
                 <i className="bi bi-facebook"></i>
               </a>
-              <a href={siteConfig.instagram_url} className="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a
+                href={siteConfig.instagramUrl}
+                className="social-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
                 <i className="bi bi-instagram"></i>
               </a>
-              <a href={siteConfig.whatsapp_url} className="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Whatsapp">
+              <a
+                href={siteConfig.whatsappUrl}
+                className="social-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Whatsapp"
+              >
                 <i className="bi bi-whatsapp"></i>
               </a>
-              <a href={siteConfig.address_url} className="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Google Maps Location">
+              <a
+                href={siteConfig.mapsUrl}
+                className="social-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Google Maps Location"
+              >
                 <i className="bi bi-geo-alt-fill"></i>
               </a>
             </div>
@@ -128,8 +173,8 @@ export default function Footer() {
           </div>
           <div className="footer-developer">
             DESIGNED BY{' '}
-            <a href={siteConfig.developer_webpage} target="_blank" rel="noopener noreferrer">
-              {siteConfig.developer_name.toUpperCase()}
+            <a href={siteConfig.developerUrl} target="_blank" rel="noopener noreferrer">
+              {siteConfig.developerName.toUpperCase()}
             </a>
           </div>
         </div>

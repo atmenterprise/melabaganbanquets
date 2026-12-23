@@ -1,0 +1,213 @@
+/* 9. Premium Footer Styling */
+.footer-premium {
+  background: linear-gradient(135deg, #7D1424 0%, #140005 100%) !important; /* Sync with primary dark gradient */
+  color: #FFFCF5 !important;
+  padding: 80px 0 40px !important;
+  border-top: 3px solid #E6C875 !important; /* Elegant gold top border */
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1.2fr 1.6fr;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 24px;
+  font-weight: 700;
+  color: #E6C875 !important; /* Gold highlight for brand */
+  margin-top: 0;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.footer-tagline {
+  font-size: 15px;
+  font-style: italic;
+  font-family: 'Playfair Display', serif !important;
+  color: rgba(255, 252, 245, 0.8) !important;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+.footer-address {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 252, 245, 0.65) !important;
+  margin: 0;
+}
+
+.footer-col-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFCF5 !important;
+  margin-top: 0;
+  margin-bottom: 25px;
+  position: relative;
+  padding-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* Elegant gold bottom bar under column titles */
+.footer-col-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35px;
+  height: 2px;
+  background-color: #E6C875;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li a {
+  color: rgba(255, 252, 245, 0.7) !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+  display: inline-block;
+}
+
+.footer-links li a:hover {
+  color: #E6C875 !important;
+  transform: translateX(4px);
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: rgba(255, 252, 245, 0.7) !important;
+}
+
+.footer-contact-item i {
+  color: #E6C875 !important;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-contact-item a {
+  color: rgba(255, 252, 245, 0.7) !important;
+  text-decoration: none !important;
+  transition: color 0.25s ease !important;
+}
+
+.footer-contact-item a:hover {
+  color: #E6C875 !important;
+}
+
+.footer-social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.footer-social-icons .social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 252, 245, 0.06);
+  border: 1px solid rgba(255, 252, 245, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFCF5 !important;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  text-decoration: none !important;
+}
+
+.footer-social-icons .social-btn:hover {
+  background-color: #E6C875;
+  color: #7D1424 !important; /* Matches main wine-red background when hovered */
+  border-color: #E6C875;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(230, 200, 117, 0.3);
+}
+
+/* Bottom copyright area */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 252, 245, 0.1);
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.footer-copyright,
+.footer-developer {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(255, 252, 245, 0.5) !important;
+  text-transform: uppercase;
+}
+
+.footer-developer a {
+  color: rgba(255, 252, 245, 0.65) !important;
+  text-decoration: none !important;
+  font-weight: 600;
+  transition: color 0.25s ease !important;
+}
+
+.footer-developer a:hover {
+  color: #E6C875 !important;
+}
+
+/* Responsive Footer */
+@media (max-width: 992px) {
+  .footer-top-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-premium {
+    padding: 60px 0 30px !important;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-col-title {
+    margin-bottom: 15px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}

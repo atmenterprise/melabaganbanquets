@@ -1,24 +1,16 @@
-import React from 'react';
 import { siteConfig } from '../config';
+import SectionHeading from './common/SectionHeading';
 
 export default function FindUs() {
   return (
     <section className="bg-primary" id="findus">
       <div className="container">
-        <div className="row">
-          <div className="col-lg-12 text-center">
-            <h2 className="section-heading highlight">Reach Us</h2>
-            <section className="divider">
-              <img src="/img/divider.png" alt="divider" />
-            </section>
-          </div>
-        </div>
+        <SectionHeading title="Reach Us" highlight />
       </div>
-      
+
       <div className="container">
         {/* Reach Us cards grid */}
         <div className="reachus-grid">
-          
           {/* Card 1: Our Address */}
           <div className="reachus-card reachus-address-card">
             <div className="reachus-card-header">
@@ -26,14 +18,16 @@ export default function FindUs() {
               <h3 className="reachus-card-title">Our Address</h3>
             </div>
             <p className="reachus-address-text">
-              426/1 & 426/2 Dum Dum Road,<br />
+              426/1 & 426/2 Dum Dum Road,
+              <br />
               Melabagan Estate, Bagjolla, <br />
-              Dum Dum, Kolkata - 700 074<br />
+              Dum Dum, Kolkata - 700 074
+              <br />
               West Bengal, India
             </p>
             <div className="reachus-quick-contacts">
-              <a href={`tel:${siteConfig.phone_main}`} className="reachus-contact-link">
-                <i className="bi bi-telephone-fill"></i> {siteConfig.phone_main} / {siteConfig.phone_alt}
+              <a href={`tel:${siteConfig.phoneMain}`} className="reachus-contact-link">
+                <i className="bi bi-telephone-fill"></i> {siteConfig.phoneMain} / {siteConfig.phoneAlt}
               </a>
               <a href={`mailto:${siteConfig.email}`} className="reachus-contact-link">
                 <i className="bi bi-envelope-fill"></i> {siteConfig.email}
@@ -50,14 +44,13 @@ export default function FindUs() {
             <div className="reachus-map-wrapper">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3564.9109401911114!2d88.40282663135095!3d22.62079252419505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89f8a6db3f815%3A0x40441d6d4ffdb791!2sMelabagan%20Banquets!5e1!3m2!1sen!2sin!4v1735134277661!5m2!1sen!2sin"
-                allowFullScreen=""
+                allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Melabagan Banquets Location Map"
               ></iframe>
             </div>
           </div>
-
         </div>
 
         {/* Local Area Information title */}
@@ -68,7 +61,6 @@ export default function FindUs() {
 
         {/* Proximity lists cards */}
         <div className="proximity-row">
-          
           {/* Proximity Card 1 */}
           <div className="proximity-card">
             <ul className="proximity-list">
@@ -152,9 +144,7 @@ export default function FindUs() {
               </li>
             </ul>
           </div>
-
         </div>
-
       </div>
     </section>
   );

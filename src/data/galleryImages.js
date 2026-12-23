@@ -1,0 +1,98 @@
+export const galleryImages = [
+  {
+    src: '/img/web/gallery/1.jpg',
+    title: 'Grand Entrance Neon Sign',
+    description:
+      'A vibrant neon signboard welcoming you to Melabagan Banquet, setting a bright, celebratory, and modern tone right at our main entrance.',
+  },
+  {
+    src: '/img/web/gallery/2.jpg',
+    title: 'Sacred Ganesha Welcome',
+    description:
+      'An elegant and beautifully adorned Ganesha idol greets every guest upon arrival, bringing traditional blessings and positive energy to your auspicious day.',
+  },
+  {
+    src: '/img/web/gallery/3.jpg',
+    title: 'Custom Food Stall Layouts',
+    description:
+      'Explore premium catering setups tailored to your taste. At Melabagan Banquet, hosts can customize their own food stall designs and thematic layouts.',
+  },
+  {
+    src: '/img/web/gallery/4.jpg',
+    title: 'Sprawling Open-Air Lawn',
+    description:
+      'Step outdoors into our lush green garden area, perfect for scenic wedding mandaps, vibrant buffet tables, live food stalls, and evening stardust socializing.',
+  },
+  {
+    src: '/img/web/gallery/5.jpg',
+    title: 'Majestic Banquet Hall View',
+    description:
+      'A grand perspective of our indoor hall, showcasing expansive interiors, high ceilings, and premium lighting options designed for large gatherings.',
+  },
+  {
+    src: '/img/web/gallery/6.jpg',
+    title: 'Premium Indoor Ambiance',
+    description:
+      "Another stunning look inside the banquet hall, highlighting versatile seating arrangements and customizable mood lighting to match your event's theme.",
+  },
+  {
+    src: '/img/web/gallery/7.jpg',
+    title: 'Grand Entrance Decor',
+    description:
+      'A sample of our magnificent entrance styling, curated by expert decorators to give your guests a truly royal and memorable welcome to Melabagan.',
+  },
+  {
+    src: '/img/web/gallery/8.jpg',
+    title: 'Lawn Live Kitchen Spaces',
+    description:
+      'Our open lawn features dedicated, spacious areas for live food counters and interactive stalls, blending outdoor fresh-air dining with exceptional catering.',
+  },
+  {
+    src: '/img/web/gallery/9.jpg',
+    title: 'Instagram-Friendly Photo Zone',
+    description:
+      'A beautifully curated, picture-perfect backdrop designed specifically for selfie lovers and photography enthusiasts to capture unforgettable moments.',
+  },
+  {
+    src: '/img/web/gallery/10.jpg',
+    title: 'Exquisite Ceiling Details',
+    description:
+      "A close-up of our modern dropped ceiling, integrating advanced soundproofing and dimmable LED systems to control the hall's ambiance.",
+  },
+  {
+    src: '/img/web/gallery/11.jpg',
+    title: 'Grand Lawn Canopy Setup',
+    description:
+      'A look at our magnificent outdoor canopy installation over the open lawn, perfect for keeping your open-air celebrations elegant and weather-proof.',
+  },
+  {
+    src: '/img/web/gallery/12.jpg',
+    title: 'Family-Friendly Open Lawn',
+    description:
+      'A lively view of our seamless, age-friendly ground floor lawn where guests mingle, kids play safely, and live food stalls keep the energy buzzing.',
+  },
+  {
+    src: '/img/web/gallery/13.jpg',
+    title: 'Air-Conditioned Indoor Mandap',
+    description:
+      'Experience your sacred pheras in absolute comfort with a beautifully decorated traditional wedding mandap set up inside our fully air-conditioned hall.',
+  },
+  {
+    src: '/img/web/gallery/14.jpg',
+    title: 'Valet & Parking Canopy',
+    description:
+      'A seamless entry point leading directly from our valet and parking zones, featuring a protective canopy to shield guests from weather elements.',
+  },
+  {
+    src: '/img/web/gallery/15.jpg',
+    title: 'Hall & Mandap Integration',
+    description:
+      'A comprehensive view of our spacious indoor hall seamlessly integrating the core wedding mandap setup, ensuring everyone gets a perfect view.',
+  },
+  {
+    src: '/img/web/gallery/16.jpg',
+    title: 'The Grand Celebrations Stage',
+    description:
+      'A majestic and versatile main stage backdrop, beautifully designed to host weddings, receptions, annaprashans, and milestone occasions.',
+  },
+];

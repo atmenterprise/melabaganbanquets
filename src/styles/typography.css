@@ -1,0 +1,118 @@
+/* 8. Precise Background-Aware Typography Color Schemes */
+
+/* Style rules for Dark Background Sections (.bg-primary, .premium-header, .subpage-header-banner, footer) */
+.bg-primary,
+.premium-header,
+.subpage-header-banner,
+footer {
+  background: linear-gradient(135deg, #7D1424 0%, #140005 100%) !important; /* Premium wine red to dark burgundy gradient */
+  color: #FFFCF5 !important;
+}
+
+.bg-primary h2,
+.bg-primary h3,
+.bg-primary h4,
+.bg-primary .section-heading,
+.bg-primary .lead,
+.premium-header h1,
+.premium-header h2,
+.premium-header h3,
+.premium-header h4 {
+  color: #FFFCF5 !important;
+}
+
+.bg-primary p,
+.bg-primary span,
+.bg-primary li,
+.premium-header p,
+.premium-header span,
+.premium-header li {
+  color: rgba(255, 252, 245, 0.9) !important;
+}
+
+/* Links inside dark background sections */
+.bg-primary a:not(.btn),
+.premium-header a:not(.btn) {
+  color: #E6C875 !important;
+}
+
+.bg-primary a:not(.btn):hover,
+.premium-header a:not(.btn):hover {
+  color: #FFFCF5 !important;
+  text-decoration: none !important;
+}
+
+/* Style rules for Light Background Sections (.bg-dark, subpages, .feature cards) */
+.bg-dark,
+section.bg-dark,
+.feature {
+  background-color: #FFFCF5 !important; /* Cream light background */
+  color: #140005 !important;
+}
+
+.bg-dark h2,
+.bg-dark h3,
+.bg-dark h4,
+.bg-dark .section-heading,
+.bg-dark .lead,
+.feature .feature-title,
+.disclaimer-title,
+.bg-dark .highlight {
+  color: #7D1424 !important; /* Deep wine red for headings on light backgrounds */
+}
+
+.bg-dark p,
+.bg-dark span,
+.bg-dark li,
+.bg-dark label,
+.bg-dark td,
+.bg-dark th,
+.feature .feature-description {
+  color: #3d2b2e !important; /* High-contrast dark charcoal/wine-black for body text */
+}
+
+.bg-dark .text-muted {
+  color: #7a686b !important;
+}
+
+/* Links inside light background sections */
+.bg-dark a:not(.btn),
+.feature a:not(.btn),
+a.light {
+  color: #7D1424 !important;
+  font-weight: 600;
+}
+
+.bg-dark a:not(.btn):hover,
+.feature a:not(.btn):hover,
+a.light:hover {
+  color: #a61c32 !important;
+  text-decoration: none !important;
+}
+
+/* Swiper review author name on light background */
+.slide-details span {
+  color: #7D1424 !important;
+  font-weight: 700 !important;
+}
+
+/* Text area & Inputs inside light backgrounds (Contact Form, etc.) */
+.contact-column input,
+.contact-column textarea {
+  background-color: #ffffff !important;
+  color: #140005 !important;
+  border: 1px solid rgba(125, 20, 36, 0.25) !important;
+}
+
+.contact-column input::placeholder,
+.contact-column textarea::placeholder {
+  color: #7a686b !important;
+}
+
+.contact-column label h5 {
+  color: #7D1424 !important;
+}
+
+.contact-column label span {
+  color: #7a686b !important;
+}
