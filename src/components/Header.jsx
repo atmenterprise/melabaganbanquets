@@ -1,29 +1,34 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { siteConfig } from '../config';
+import SectionDivider from './common/SectionDivider';
 
-const celebrationTypes = ["Wedding", "Reception", "Birthday", "Annaprashan", "Corporate Event"];
+const celebrationTypes = ['Wedding', 'Reception', 'Birthday', 'Annaprashan', 'Corporate Event'];
 
 export default function Header() {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [fadeClass, setFadeClass] = useState('fade-in');
 
   useEffect(() => {
+    let fadeTimer;
     const interval = setInterval(() => {
       setFadeClass('fade-out');
-      setTimeout(() => {
+      fadeTimer = setTimeout(() => {
         setCurrentWordIndex((prevIndex) => (prevIndex + 1) % celebrationTypes.length);
         setFadeClass('fade-in');
       }, 500);
     }, 3500);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(fadeTimer);
+    };
   }, []);
 
   return (
     <header className="premium-header">
       <div className="header-content">
         <div className="container-fluid">
-          <div className="header-glass-card wow fadeInUp" data-wow-delay="0.15s">
+          <div className="header-glass-card">
             <div className="header-grid-layout">
               {/* Left Column: Brand Info */}
               <div className="header-brand-section">
@@ -42,12 +47,11 @@ export default function Header() {
 
                     <h1 className="header-title">Melabagan Banquets</h1>
                     <h3 className="header-tagline">where luxury meets celebration</h3>
-                    <section className="divider">
-                      <img src="/img/divider.png" alt="divider" />
-                    </section>
+                    <SectionDivider />
                     <p className="brand-description">
-                      Kolkata's newest luxury destination for life's grandest milestones.
-                      Crafting timeless memories for your perfect <span className={`change-text-loop ${fadeClass}`}>{celebrationTypes[currentWordIndex]}</span>
+                      Kolkata's newest luxury destination for life's grandest milestones. Crafting timeless memories for
+                      your perfect{' '}
+                      <span className={`change-text-loop ${fadeClass}`}>{celebrationTypes[currentWordIndex]}</span>
                     </p>
                   </div>
                 </div>
@@ -56,12 +60,17 @@ export default function Header() {
 
                 {/* Primary Action CTAs */}
                 <div className="header-actions">
-                  <a href={`tel:${siteConfig.phone_main}`} className="btn btn-header-primary booknow-btn">
+                  <a href={`tel:${siteConfig.phoneMain}`} className="btn btn-header-primary booknow-btn">
                     <i className="bx bxs-phone-call"></i>
                     <span>Call Venue</span>
                   </a>
-                  
-                  <a href={siteConfig.calendy_url} target="_blank" rel="noopener noreferrer" className="btn btn-header-secondary">
+
+                  <a
+                    href={siteConfig.calendlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-header-secondary"
+                  >
                     <i className="bx bx-calendar-event"></i>
                     <span>Schedule a Visit</span>
                   </a>
@@ -69,16 +78,40 @@ export default function Header() {
 
                 {/* Integrated Social Icons */}
                 <div className="header-socials">
-                  <a href={siteConfig.facebook_url} target="_blank" rel="noopener noreferrer" className="social-icon-btn facebook" title="Facebook">
+                  <a
+                    href={siteConfig.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-icon-btn facebook"
+                    title="Facebook"
+                  >
                     <i className="bx bxl-facebook"></i>
                   </a>
-                  <a href={siteConfig.instagram_url} target="_blank" rel="noopener noreferrer" className="social-icon-btn instagram" title="Instagram">
+                  <a
+                    href={siteConfig.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-icon-btn instagram"
+                    title="Instagram"
+                  >
                     <i className="bx bxl-instagram"></i>
                   </a>
-                  <a href={siteConfig.whatsapp_url} target="_blank" rel="noopener noreferrer" className="social-icon-btn whatsapp" title="WhatsApp">
+                  <a
+                    href={siteConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-icon-btn whatsapp"
+                    title="WhatsApp"
+                  >
                     <i className="bx bxl-whatsapp"></i>
                   </a>
-                  <a href={siteConfig.google_reviews_url} target="_blank" rel="noopener noreferrer" className="social-icon-btn google" title="Google Reviews">
+                  <a
+                    href={siteConfig.googleReviewsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-icon-btn google"
+                    title="Google Reviews"
+                  >
                     <i className="bx bxl-google"></i>
                   </a>
                 </div>
@@ -90,7 +123,6 @@ export default function Header() {
                   <div className="header-video-wrapper">
                     <iframe
                       src="https://player.vimeo.com/video/1130382537?autoplay=1&loop=1&badge=0&autopause=0&player_id=0&app_id=58479"
-                      frameBorder="0"
                       allow="autoplay; fullscreen"
                       title="Ayush & Meghana Engagement Story at Melabagan Banquets"
                     ></iframe>
@@ -98,7 +130,6 @@ export default function Header() {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>

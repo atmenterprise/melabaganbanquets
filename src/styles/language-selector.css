@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Language Selector Localisation Styles
+   ========================================================================== */
+.lang-dropdown-toggle {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  text-decoration: none !important;
+}
+
+.nav-lang-icon {
+  font-size: 16px !important;
+  color: #7D1424 !important;
+  transition: color 0.3s ease !important;
+}
+
+.navbar-home:not(.affix) .nav-lang-icon,
+.navbar-home:not(.affix) .lang-dropdown-toggle {
+  color: #FFFCF5 !important;
+}
+
+.affix .nav-lang-icon,
+.affix .lang-dropdown-toggle,
+.navbar-subpage .nav-lang-icon,
+.navbar-subpage .lang-dropdown-toggle {
+  color: #7D1424 !important;
+}
+
+.lang-menu {
+  background-color: #FFFCF5 !important;
+  border: 1px solid rgba(125, 20, 36, 0.15) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(125, 20, 36, 0.08) !important;
+  padding: 8px 0 !important;
+  min-width: 140px !important;
+}
+
+.lang-menu .dropdown-text {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #3D2B2E !important;
+  padding: 8px 20px !important;
+  transition: all 0.25s ease !important;
+  display: block !important;
+  text-decoration: none !important;
+}
+
+.lang-menu .dropdown-text:hover {
+  background-color: #7D1424 !important;
+  color: #E6C875 !important;
+}
+
+/* Hide google translate banner frame dynamically to keep style premium */
+body {
+  top: 0 !important;
+}
+
+.skiptranslate,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+}
+
+/* Fix google translate tooltips / styles */
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Mobile dropdown styles */
+@media (max-width: 768px) {
+  /* Default state on light background (affix or subpages) */
+  .lang-dropdown-toggle,
+  .nav-lang-icon,
+  #mainNav.navbar-subpage .nav-lang-icon,
+  #mainNav.navbar-subpage .lang-dropdown-toggle,
+  #mainNav.affix .nav-lang-icon,
+  #mainNav.affix .lang-dropdown-toggle {
+    color: #7D1424 !important;
+    padding: 10px 15px !important;
+  }
+
+  /* Transparent/Dark state on home hero section (not affix) */
+  #mainNav.navbar-home:not(.affix) .nav-lang-icon,
+  #mainNav.navbar-home:not(.affix) .lang-dropdown-toggle {
+    color: white !important;
+    padding: 10px 15px !important;
+  }
+
+  /* Force white/cream color when mobile menu is open to prevent unreadable dark red text */
+  #mainNav.menu-open .lang-dropdown-toggle,
+  #mainNav.menu-open .nav-lang-icon,
+  #mainNav.menu-open .dropdown-toggle {
+    color: #FFFCF5 !important;
+  }
+}

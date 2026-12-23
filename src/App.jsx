@@ -1,22 +1,21 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import './App.css';
-import Navbar from './components/Navbar';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import ChatBox from './components/ChatBox';
 import Footer from './components/Footer';
+import InfoModal from './components/InfoModal';
+import Navbar from './components/Navbar';
 import ScrollToHash from './components/ScrollToHash';
+import UiProvider from './context/UiProvider';
 import Home from './pages/Home';
 import PhotoGallery from './pages/PhotoGallery';
 import VideoGallery from './pages/VideoGallery';
-import { ModalProvider } from './context/ModalContext';
-import InfoModal from './components/InfoModal';
-import ChatBox from './components/ChatBox';
 
-function App() {
+export default function App() {
   return (
-    <ModalProvider>
-      <Router>
+    <UiProvider>
+      <BrowserRouter>
         <ScrollToHash />
         <Navbar />
+        {/* When adding a route, also add it to ROUTES in vite.config.js */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/photogallery" element={<PhotoGallery />} />
@@ -26,9 +25,7 @@ function App() {
         <Footer />
         <InfoModal />
         <ChatBox />
-      </Router>
-    </ModalProvider>
+      </BrowserRouter>
+    </UiProvider>
   );
 }
-
-export default App;

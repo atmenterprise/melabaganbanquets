@@ -1,0 +1,85 @@
+/* Reusable Subpage Header Banner Styling */
+.subpage-header-banner {
+  position: relative !important;
+  width: 100% !important;
+  height: 35dvh !important;
+  min-height: 250px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #140005 !important;
+  color: white !important;
+}
+
+.subpage-header-banner::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background-image: url("/img/web/background-header.jpg") !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  filter: blur(4px) brightness(0.75) !important;
+  transform: scale(1.05) !important; /* Scales up slightly to hide blurred screen margins */
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 768px) {
+  .subpage-header-banner {
+    height: 30dvh !important;
+    min-height: 200px !important;
+  }
+  .subpage-header-banner::before {
+    background-attachment: scroll !important; /* Disable fixed attachment on mobile for performance */
+  }
+}
+
+.subpage-header-banner::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background-image: 
+    radial-gradient(circle at 75% 30%, rgba(230, 200, 117, 0.15) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(15, 15, 15, 0.35) 0%, rgba(5, 5, 5, 0.9) 100%) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.subpage-header-overlay {
+  position: relative !important;
+  z-index: 3 !important; /* Forces the text content above the blurred background and gradient overlays */
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-top: 80px !important; /* Offset for the fixed navbar */
+}
+
+.subpage-header-content {
+  width: 100%;
+  padding: 0 15px;
+}
+
+.subpage-header-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(28px, 4.5vw, 48px) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  margin: 0 0 10px 0 !important;
+  background: linear-gradient(135deg, #FFFCF5 40%, #E6C875 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important; /* Force transparent color to prevent other rules from overriding gradient */
+  letter-spacing: 1.5px !important;
+  line-height: 1.1 !important;
+}

@@ -1,0 +1,594 @@
+/* 3. Fix Swiper navigation arrows: override default blue color and large icon size */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #7D1424 !important;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 20px !important;
+}
+
+/* 4. Resolve double arrow issue: explicitly disable any ::before content rendering on swiper buttons */
+.swiper-button-next::before,
+.swiper-button-prev::before,
+.swipper-nav-btn::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 5. Sync Navbar colors and styling across all pages */
+/* Scrolled homepage and subpage navbars get a solid cream background and wine-red text */
+.navbar-default.navbar-subpage,
+.navbar-default.affix {
+  background-color: #FFFCF5 !important;
+  border-bottom: 1px solid rgba(125, 20, 36, 0.1) !important;
+  transition: all 0.3s ease;
+}
+
+.navbar-default.navbar-subpage .nav > li > a,
+.navbar-default.affix .nav > li > a {
+  color: #7D1424 !important;
+}
+
+.navbar-default.navbar-subpage .navbar-header .navbar-brand,
+.navbar-default.affix .navbar-header .navbar-brand {
+  color: #7D1424 !important;
+}
+
+/* Unscrolled homepage navbar stays transparent with white text */
+@media (min-width: 768px) {
+  .navbar-home:not(.affix) {
+    background-color: transparent !important;
+    border-bottom: none !important;
+  }
+  
+  .navbar-home:not(.affix) .nav > li > a {
+    color: white !important;
+  }
+  
+  .navbar-home:not(.affix) .navbar-header .navbar-brand {
+    color: white !important;
+  }
+}
+
+/* 6. Push subpage section contents down to prevent navbar overlapping */
+.subpage-section {
+  padding-top: 130px !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .subpage-section {
+    padding-top: 100px !important;
+  }
+}
+
+/* 7. Modern Navbar Layout and Alignment Overrides */
+#mainNav {
+  display: flex !important;
+  align-items: center;
+  height: 95px;
+  padding: 0; /* Clear outer padding to align exactly with page's container grid */
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+#mainNav.affix {
+  height: 80px;
+}
+
+#mainNav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+#mainNav .navbar-header {
+  float: none;
+  display: flex;
+  align-items: center;
+}
+
+#mainNav .navbar-brand {
+  float: none;
+  height: auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+#mainNav .nav-brand-img {
+  height: 65px; /* Constrained for a sleek modern look */
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+#mainNav.affix .nav-brand-img {
+  height: 55px;
+}
+
+#mainNav .nav-brand-text {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700;
+  font-size: clamp(15px, 2vw, 19px); /* Sleek, elegant brand size */
+  letter-spacing: 1px;
+  margin-left: 0;
+  color: #FFFCF5;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+#mainNav.affix .nav-brand-text,
+.navbar-default.navbar-subpage .nav-brand-text {
+  color: #7D1424;
+}
+
+@media (max-width: 480px) {
+  #mainNav .nav-brand-text {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  #mainNav .nav-brand-text {
+    display: none;
+  }
+}
+
+#mainNav .navbar-collapse {
+  float: none;
+  margin: 0;
+}
+
+#mainNav .navbar-nav {
+  float: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Balanced spacing */
+}
+
+#mainNav .navbar-nav > li {
+  float: none;
+}
+
+#mainNav .navbar-nav > li > a {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 11.5px !important; /* Smaller, modern font size */
+  font-weight: 500 !important; /* Elegant lighter font weight */
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important; /* Premium wide letter-spacing */
+  padding: 8px 12px !important; /* Tighter padding for a sleek outline */
+  border-radius: 6px;
+  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+#mainNav.navbar-home:not(.affix) .navbar-nav > li > a {
+  color: rgba(255, 252, 245, 0.85) !important;
+}
+
+#mainNav.navbar-home:not(.affix) .navbar-nav > li > a:hover {
+  color: #E6C875 !important;
+  background-color: rgba(255, 252, 245, 0.1) !important;
+  text-decoration: none !important;
+}
+
+#mainNav.navbar-subpage .navbar-nav > li > a,
+#mainNav.affix .navbar-nav > li > a {
+  color: #7D1424 !important;
+}
+
+#mainNav.navbar-subpage .navbar-nav > li > a:hover,
+#mainNav.affix .navbar-nav > li > a:hover {
+  color: #a61c32 !important;
+  background-color: rgba(125, 20, 36, 0.05) !important;
+  text-decoration: none !important;
+}
+
+#mainNav .dropdown.open > a,
+#mainNav .dropdown.open > a:hover,
+#mainNav .dropdown.open > a:focus {
+  background-color: rgba(125, 20, 36, 0.05) !important;
+  color: #a61c32 !important;
+}
+
+#mainNav.navbar-home:not(.affix) .dropdown.open > a,
+#mainNav.navbar-home:not(.affix) .dropdown.open > a:hover,
+#mainNav.navbar-home:not(.affix) .dropdown.open > a:focus {
+  background-color: rgba(255, 252, 245, 0.1) !important;
+  color: #E6C875 !important;
+}
+
+/* Dropdown Menu Refinement */
+#mainNav .dropdown-menu {
+  background-color: #FFFCF5 !important;
+  border: 1px solid rgba(125, 20, 36, 0.15) !important;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 10px 0;
+  min-width: 180px;
+  transform: translateY(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  display: block; /* Use opacity/visibility for transition */
+}
+
+#mainNav .dropdown.open .dropdown-menu {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+#mainNav .dropdown-menu > li > a {
+  font-family: 'Montserrat', sans-serif !important;
+  color: #7D1424 !important;
+  font-weight: 600 !important;
+  padding: 10px 18px !important;
+  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+  font-size: 11.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+  border-radius: 0;
+}
+
+#mainNav .dropdown-menu > li > a:hover {
+  background-color: rgba(125, 20, 36, 0.05) !important;
+  color: #a61c32 !important;
+  padding-left: 24px !important;
+  text-decoration: none !important;
+}
+
+/* Social Icons in Navbar */
+#mainNav .social-mobile {
+  display: none !important; /* Hidden on desktop */
+}
+
+@media (max-width: 768px) {
+  #mainNav .social-mobile {
+    display: flex !important; /* Shown only on mobile menu */
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+#mainNav .social-mobile a {
+  padding: 8px !important;
+  margin: 0 2px !important;
+  border-radius: 50% !important;
+  border: 1px solid transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  transition: all 0.3s ease !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+#mainNav.navbar-subpage .social-mobile a i,
+#mainNav.affix .social-mobile a i {
+  color: #7D1424 !important;
+}
+
+#mainNav.navbar-subpage .social-mobile a:hover,
+#mainNav.affix .social-mobile a:hover {
+  background-color: rgba(125, 20, 36, 0.08) !important;
+}
+
+#mainNav.navbar-home:not(.affix) .social-mobile a i {
+  color: white !important;
+}
+
+#mainNav.navbar-home:not(.affix) .social-mobile a:hover {
+  background-color: rgba(255, 252, 245, 0.15) !important;
+}
+
+/* Premium Navbar CTA Button */
+#mainNav .nav-cta-item {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+#mainNav .nav-cta-btn {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.2px !important;
+  border-radius: 50px !important;
+  padding: 8px 18px !important;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+/* Unscrolled homepage cta styling */
+#mainNav.navbar-home:not(.affix) .nav-cta-btn {
+  background-color: transparent !important;
+  color: #FFFCF5 !important;
+  border: 2px solid #FFFCF5 !important;
+  box-shadow: none !important;
+}
+
+#mainNav.navbar-home:not(.affix) .nav-cta-btn:hover {
+  background-color: #FFFCF5 !important;
+  color: #7D1424 !important;
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Scrolled homepage and subpage cta styling */
+#mainNav.navbar-subpage .nav-cta-btn,
+#mainNav.affix .nav-cta-btn {
+  background-color: #7D1424 !important;
+  color: #FFFCF5 !important;
+  border: 2px solid #7D1424 !important;
+  box-shadow: 0 4px 12px rgba(125, 20, 36, 0.2) !important;
+}
+
+#mainNav.navbar-subpage .nav-cta-btn:hover,
+#mainNav.affix .nav-cta-btn:hover {
+  background-color: #a61c32 !important;
+  border-color: #a61c32 !important;
+  color: #FFFCF5 !important;
+  box-shadow: 0 6px 18px rgba(125, 20, 36, 0.35) !important;
+}
+
+@media (max-width: 768px) {
+  #mainNav .nav-cta-item {
+    margin-left: 0;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    display: block;
+    width: 100%;
+  }
+
+  #mainNav .nav-cta-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 12px 20px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #mainNav {
+    height: 75px;
+    padding: 0 15px;
+    transition: background-color 0.3s ease;
+  }
+  
+  #mainNav.affix {
+    height: 75px;
+  }
+
+  #mainNav.menu-open {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #mainNav .container {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  #mainNav .navbar-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative !important;
+    z-index: 10000 !important;
+  }
+
+  #mainNav .nav-brand-img {
+    height: 50px !important;
+  }
+
+  /* Premium hamburger styling */
+  #mainNav .navbar-toggle {
+    margin: 0;
+    padding: 10px;
+    background-color: transparent;
+    border: none !important;
+    border-radius: 0;
+    outline: none !important;
+  }
+
+  #mainNav .navbar-toggle .icon-bar {
+    width: 24px;
+    height: 2px;
+    background-color: #7D1424 !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform-origin: center;
+  }
+
+  #mainNav.navbar-home:not(.affix) .navbar-toggle .icon-bar {
+    background-color: white !important;
+  }
+
+  #mainNav.menu-open .navbar-toggle .icon-bar {
+    background-color: #FFFCF5 !important;
+  }
+
+  /* Hamburger to 'X' animation */
+  #mainNav .navbar-toggle:not(.collapsed) .icon-bar:nth-child(2) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  #mainNav .navbar-toggle:not(.collapsed) .icon-bar:nth-child(3) {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  #mainNav .navbar-toggle:not(.collapsed) .icon-bar:nth-child(4) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Full-screen overlay mobile menu */
+  #mainNav .navbar-collapse {
+    position: fixed !important;
+    top: 0;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    background: linear-gradient(135deg, #7D1424 0%, #5A0E1A 100%) !important; /* Premium wine red gradient */
+    z-index: 9999 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 70px 24px 20px 24px !important; /* Made more compact */
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    
+    /* Smooth slide-in from right */
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #mainNav .navbar-collapse.in {
+    transform: translateX(0);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* Navigation links in full-screen overlay */
+  #mainNav .navbar-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important; /* Reduced gap to fit screen height */
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #mainNav .navbar-nav > li {
+    width: 100%;
+    text-align: center;
+    float: none !important;
+  }
+
+  #mainNav .navbar-nav > li > a {
+    display: inline-block !important;
+    font-family: 'Montserrat', sans-serif !important; /* Matched clean desktop font */
+    font-size: clamp(14px, 4.2vw, 17px) !important; /* Premium smaller layout */
+    font-weight: 600 !important;
+    color: #FFFCF5 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    padding: 6px 12px !important; /* Reduced padding */
+    text-align: center !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    transition: all 0.3s ease;
+  }
+
+  #mainNav .navbar-nav > li > a:hover,
+  #mainNav .navbar-nav > li > a:focus {
+    color: #E6C875 !important; /* Premium Gold */
+    transform: scale(1.05);
+  }
+
+  #mainNav.navbar-subpage .navbar-nav > li > a,
+  #mainNav.affix .navbar-nav > li > a {
+    color: #FFFCF5 !important;
+  }
+
+  #mainNav .dropdown-menu {
+    position: static !important;
+    display: none !important;
+    background-color: rgba(125, 20, 36, 0.15) !important; /* Premium translucent wine background */
+    border: 1px solid rgba(230, 200, 117, 0.35) !important; /* Premium gold border */
+    border-radius: 12px !important;
+    padding: 4px 0 !important; /* Reduced padding */
+    margin: 6px auto !important; /* Reduced margin */
+    width: 90% !important;
+    max-width: 280px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+    float: none !important;
+    transform: none !important;
+    text-align: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  #mainNav .dropdown.open .dropdown-menu,
+  #mainNav .lang-dropdown.open .dropdown-menu {
+    display: block !important;
+    animation: fadeInDropdown 0.3s ease-out;
+  }
+
+  @keyframes fadeInDropdown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #mainNav .dropdown-menu > li > a,
+  #mainNav .lang-menu .dropdown-text {
+    color: #FFFCF5 !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 13px !important; /* Slightly smaller sub-items */
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    padding: 12px 20px !important;
+    text-align: center !important;
+    display: block !important;
+    transition: all 0.25s ease !important;
+    text-decoration: none !important;
+  }
+
+  #mainNav .dropdown-menu > li > a:hover,
+  #mainNav .lang-menu .dropdown-text:hover {
+    color: #E6C875 !important; /* Premium gold */
+    background-color: rgba(125, 20, 36, 0.45) !important; /* Rich wine background */
+  }
+
+  #mainNav .social-mobile {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 20px 8px 0 8px !important;
+    text-align: center !important;
+  }
+
+  #mainNav .social-mobile a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    background-color: rgba(255, 252, 245, 0.08) !important;
+    border: 1px solid rgba(255, 252, 245, 0.25) !important;
+    color: #FFFCF5 !important;
+    font-size: 18px !important;
+    transition: all 0.3s ease !important;
+  }
+
+  #mainNav .social-mobile a:hover {
+    background-color: #FFFCF5 !important;
+    border-color: #FFFCF5 !important;
+    color: #7D1424 !important; /* Premium wine color on hover */
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  /* Make sure brand text colors are correct when mobile menu is active */
+  #mainNav.menu-open .nav-brand-text {
+    color: #FFFCF5 !important;
+  }
+}

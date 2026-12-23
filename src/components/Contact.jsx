@@ -1,55 +1,55 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
 import { siteConfig } from '../config';
-import { useModal } from '../context/ModalContext';
+import { useUi } from '../context/uiContext';
+import SectionHeading from './common/SectionHeading';
 
 export default function Contact() {
-  const { openModal } = useModal();
-  const [activeTab, setActiveTab] = useState('form');
+  const { openModal, contactTab, setContactTab } = useUi();
+
+  // Start on the enquiry form again the next time the section is shown
+  useEffect(() => () => setContactTab('form'), [setContactTab]);
 
   return (
     <section className="bg-dark" id="contact">
       <div className="container">
-        <div className="row">
-          <div className="col-lg-12 text-center">
-            <h2 className="section-heading highlight">Contact</h2>
-            <h4 className="text-muted">We're here to help you</h4>
-            <section className="divider">
-              <img src="/img/divider.png" alt="divider" />
-            </section>
-          </div>
-        </div>
+        <SectionHeading title="Contact" subtitle="We're here to help you" highlight />
       </div>
       <div className="container">
         <div className="contact-row">
           <div className="contact-column contact-info-cards-col">
             <h4 className="lead highlight contact-info-title">Connect Instantly</h4>
             <p className="contact-info-intro">
-              Have questions or want to discuss your event details? Reach out to us via any of our instant contact channels below:
+              Have questions or want to discuss your event details? Reach out to us via any of our instant contact
+              channels below:
             </p>
-            
+
             <div className="contact-quick-cards">
-              <a href={`tel:${siteConfig.phone_main}`} className="quick-card">
+              <a href={`tel:${siteConfig.phoneMain}`} className="quick-card">
                 <div className="quick-card-icon">
                   <i className="bi bi-telephone-fill"></i>
                 </div>
                 <div className="quick-card-details">
                   <h5>Call Main Line</h5>
-                  <p>{siteConfig.phone_main}</p>
+                  <p>{siteConfig.phoneMain}</p>
                 </div>
               </a>
 
-              <a href={`tel:${siteConfig.phone_alt}`} className="quick-card">
+              <a href={`tel:${siteConfig.phoneAlt}`} className="quick-card">
                 <div className="quick-card-icon">
                   <i className="bi bi-telephone"></i>
                 </div>
                 <div className="quick-card-details">
                   <h5>Call Alternate Line</h5>
-                  <p>{siteConfig.phone_alt}</p>
+                  <p>{siteConfig.phoneAlt}</p>
                 </div>
               </a>
 
-              <a href={siteConfig.whatsapp_url} target="_blank" rel="noopener noreferrer" className="quick-card whatsapp-card">
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="quick-card whatsapp-card"
+              >
                 <div className="quick-card-icon">
                   <i className="bi bi-whatsapp"></i>
                 </div>
@@ -76,15 +76,15 @@ export default function Contact() {
             <div className="contact-tabs-header">
               <button
                 type="button"
-                className={`tab-btn ${activeTab === 'form' ? 'active' : ''}`}
-                onClick={() => setActiveTab('form')}
+                className={`tab-btn ${contactTab === 'form' ? 'active' : ''}`}
+                onClick={() => setContactTab('form')}
               >
                 <i className="bx bx-envelope"></i> Send Enquiry
               </button>
               <button
                 type="button"
-                className={`tab-btn ${activeTab === 'visit' ? 'active' : ''}`}
-                onClick={() => setActiveTab('visit')}
+                className={`tab-btn ${contactTab === 'visit' ? 'active' : ''}`}
+                onClick={() => setContactTab('visit')}
               >
                 <i className="bx bx-calendar"></i> Book Site Tour
               </button>
@@ -92,19 +92,25 @@ export default function Contact() {
 
             <div className="contact-card-container">
               <div className="contact-card">
-                {activeTab === 'form' ? (
+                {contactTab === 'form' ? (
                   <div className="tab-pane form-pane">
-                    <form action={siteConfig.formspree_url} method="POST">
+                    <form action={siteConfig.formspreeUrl} method="POST">
                       <label>
-                        <h5>Name<span className="text-italic">(required)</span></h5>
+                        <h5>
+                          Name<span className="text-italic">(required)</span>
+                        </h5>
                         <input type="text" name="name" placeholder="your first and last name" required />
                       </label>
                       <label>
-                        <h5>Phone Number<span className="text-italic">(required)</span></h5>
+                        <h5>
+                          Phone Number<span className="text-italic">(required)</span>
+                        </h5>
                         <input type="text" name="phone" placeholder="+91 " required />
                       </label>
                       <label>
-                        <h5>Email<span className="text-italic">(required)</span></h5>
+                        <h5>
+                          Email<span className="text-italic">(required)</span>
+                        </h5>
                         <input type="email" name="email" placeholder="your@email.com" required />
                       </label>
                       <label>
@@ -118,7 +124,17 @@ export default function Contact() {
                     <p className="small form-disclaimer">
                       By Clicking on the Submit button, you are agreeing to sharing your name, phone and email with{' '}
                       {siteConfig.title}. Read More on our privacy and data protection policies{' '}
-                      <a href="#" onClick={(e) => { e.preventDefault(); openModal('privacy'); }} className="light">here</a>.
+                      <a
+                        href="#"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openModal('privacy');
+                        }}
+                        className="light"
+                      >
+                        here
+                      </a>
+                      .
                     </p>
                   </div>
                 ) : (
@@ -127,7 +143,6 @@ export default function Contact() {
                       src="https://calendly.com/admin-melabaganbanquets/schedule?embed_domain=melabaganbanquets.com&embed_type=Inline&hide_landing_page_details=1&hide_gdpr_banner=1"
                       width="100%"
                       height="100%"
-                      frameBorder="0"
                       title="Schedule site visit"
                       className="calendly-iframe-integrated"
                     ></iframe>

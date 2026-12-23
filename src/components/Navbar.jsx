@@ -1,112 +1,105 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { siteConfig } from '../config';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import SectionLink from './common/SectionLink';
+
+const LANGUAGES = [
+  { code: 'en', label: 'English', menuLabel: 'English' },
+  { code: 'hi', label: 'हिंदी', menuLabel: 'हिंदी (Hindi)' },
+  { code: 'bn', label: 'বাংলা', menuLabel: 'বাংলা (Bengali)' },
+];
+
+const AFFIX_SCROLL_OFFSET = 50;
+
+/** Read the language Google Translate stored in its cookie, e.g. "/en/hi". */
+function getTranslateLanguage() {
+  const cookie = document.cookie.match(/(?:^|; )googtrans=([^;]*)/);
+  const code = cookie?.[1].split('/').pop();
+  return LANGUAGES.some((lang) => lang.code === code) ? code : 'en';
+}
+
+/** Switch language through the hidden Google Translate widget (see index.html). */
+function applyTranslateLanguage(code) {
+  const select = document.querySelector('.goog-te-combo');
+  if (select) {
+    select.value = code;
+    select.dispatchEvent(new Event('change'));
+  }
+}
+
+function NavDropdown({ label, isOpen, onToggle, className = '', toggleClassName = '', menuClassName = '', children }) {
+  return (
+    <li className={`dropdown ${className} ${isOpen ? 'open' : ''}`}>
+      <a
+        href="#"
+        className={`dropdown-toggle ${toggleClassName}`}
+        onClick={(e) => {
+          e.preventDefault();
+          onToggle();
+        }}
+        role="button"
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+      >
+        {label} <span className="caret"></span>
+      </a>
+      <ul className={`dropdown-menu ${menuClassName}`}>{children}</ul>
+    </li>
+  );
+}
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAffixed, setIsAffixed] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState('en');
-  const location = useLocation();
-  const isHome = location.pathname === '/';
+  const [openDropdown, setOpenDropdown] = useState(null); // 'experience' | 'language' | null
+  const [language, setLanguage] = useState('en');
+  const isHome = useLocation().pathname === '/';
 
-  // Manage affix behavior (scrolling changes navbar height/bg if needed)
+  useBodyScrollLock(isMenuOpen);
+
+  // Switch to the solid navbar once the page has been scrolled
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsAffixed(true);
-      } else {
-        setIsAffixed(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsAffixed(window.scrollY > AFFIX_SCROLL_OFFSET);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close dropdown if clicking outside of the dropdown container
+  // Close dropdowns when clicking anywhere else
   useEffect(() => {
     const handleDocumentClick = (e) => {
-      if (!e.target.closest('.dropdown')) {
-        setIsDropdownOpen(false);
-      }
-      if (!e.target.closest('.lang-dropdown')) {
-        setIsLangDropdownOpen(false);
-      }
+      if (!e.target.closest('.dropdown')) setOpenDropdown(null);
     };
     document.addEventListener('click', handleDocumentClick);
     return () => document.removeEventListener('click', handleDocumentClick);
   }, []);
 
-  // Lock body scroll when mobile menu overlay is open
+  // Pick up a previously chosen language once Google Translate has had time to load
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
-
-  // Sync selected language state with Google Translate cookies on mount
-  useEffect(() => {
-    const getTranslateCookie = () => {
-      const value = `; ${document.cookie}`;
-      const parts = value.split(`; googtrans=`);
-      if (parts.length === 2) {
-        const cookieVal = parts.pop().split(';').shift();
-        const lang = cookieVal.split('/').pop();
-        if (['en', 'hi', 'bn'].includes(lang)) {
-          return lang;
-        }
-      }
-      return 'en';
-    };
-
-    const timer = setTimeout(() => {
-      const lang = getTranslateCookie();
-      setSelectedLang(lang);
-    }, 1000);
-
+    const timer = setTimeout(() => setLanguage(getTranslateLanguage()), 1000);
     return () => clearTimeout(timer);
   }, []);
 
-  const handleLangChange = (langCode) => {
-    setSelectedLang(langCode);
-    setIsLangDropdownOpen(false);
-    
-    const selectEl = document.querySelector('.goog-te-combo');
-    if (selectEl) {
-      selectEl.value = langCode;
-      selectEl.dispatchEvent(new Event('change'));
-    }
-  };
+  const toggleDropdown = (name) => setOpenDropdown((current) => (current === name ? null : name));
 
-  const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => {
-    setIsOpen(false);
-    setIsDropdownOpen(false);
-    setIsLangDropdownOpen(false);
+    setIsMenuOpen(false);
+    setOpenDropdown(null);
   };
 
-  // Helper for smooth scrolling on home page
-  const handleHashLink = (e, hash) => {
-    if (isHome) {
-      e.preventDefault();
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-      closeMenu();
-    } else {
-      closeMenu();
-    }
+  const handleLanguageChange = (code) => {
+    setLanguage(code);
+    setOpenDropdown(null);
+    applyTranslateLanguage(code);
   };
 
-  // Determine navbar classes
-  const navClass = `navbar navbar-default navbar-fixed-top ${isHome ? 'navbar-home' : 'navbar-subpage'} ${isAffixed ? 'affix' : ''} ${isOpen ? 'menu-open' : ''}`;
+  const navClass = [
+    'navbar navbar-default navbar-fixed-top',
+    isHome ? 'navbar-home' : 'navbar-subpage',
+    isAffixed && 'affix',
+    isMenuOpen && 'menu-open',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <nav id="mainNav" className={navClass}>
@@ -118,9 +111,10 @@ export default function Navbar() {
 
           <button
             type="button"
-            className={`navbar-toggle ${isOpen ? '' : 'collapsed'}`}
-            onClick={toggleMenu}
-            aria-expanded={isOpen}
+            className={`navbar-toggle ${isMenuOpen ? '' : 'collapsed'}`}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-expanded={isMenuOpen}
+            aria-controls="main-navbar-collapse"
           >
             <span className="sr-only">Toggle navigation</span>
             <span className="icon-bar"></span>
@@ -129,183 +123,83 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className={`collapse navbar-collapse ${isOpen ? 'in' : ''}`} id="bs-example-navbar-collapse-1">
+        <div className={`collapse navbar-collapse ${isMenuOpen ? 'in' : ''}`} id="main-navbar-collapse">
           <ul className="nav navbar-nav navbar-right">
-            {isHome ? (
-              <>
-                <li className="nav-home-item">
-                  <a className="page-scroll" href="#mainNav" onClick={(e) => handleHashLink(e, '#mainNav')}>Home</a>
-                </li>
-                <li>
-                  <a className="page-scroll" href="#about" onClick={(e) => handleHashLink(e, '#about')}>About Us</a>
-                </li>
-                <li>
-                  <a className="page-scroll" href="#features" onClick={(e) => handleHashLink(e, '#features')}>Features</a>
-                </li>
-                <li className={`dropdown ${isDropdownOpen ? 'open' : ''}`}>
+            <li className="nav-home-item">
+              <SectionLink hash="#page-top" to="/" className="page-scroll" onNavigate={closeMenu}>
+                Home
+              </SectionLink>
+            </li>
+            <li>
+              <SectionLink hash="#about" className="page-scroll" onNavigate={closeMenu}>
+                About Us
+              </SectionLink>
+            </li>
+            <li>
+              <SectionLink hash="#features" className="page-scroll" onNavigate={closeMenu}>
+                Features
+              </SectionLink>
+            </li>
+            <NavDropdown
+              label="Experience"
+              isOpen={openDropdown === 'experience'}
+              onToggle={() => toggleDropdown('experience')}
+              toggleClassName="page-scroll"
+            >
+              <li>
+                <Link to="/photogallery" className="page-scroll dropdown-text" onClick={closeMenu}>
+                  Photo Gallery
+                </Link>
+              </li>
+              <li>
+                <Link to="/videogallery" className="page-scroll dropdown-text" onClick={closeMenu}>
+                  Video Gallery
+                </Link>
+              </li>
+              <li>
+                <SectionLink hash="#testimonial" className="page-scroll dropdown-text" onNavigate={closeMenu}>
+                  Guest Reviews
+                </SectionLink>
+              </li>
+            </NavDropdown>
+            <li>
+              <SectionLink hash="#findus" className="page-scroll" onNavigate={closeMenu}>
+                Location
+              </SectionLink>
+            </li>
+            <NavDropdown
+              label={
+                <>
+                  <i className="bi bi-globe nav-lang-icon"></i>{' '}
+                  <span className="lang-text-label">{LANGUAGES.find(({ code }) => code === language).label}</span>
+                </>
+              }
+              isOpen={openDropdown === 'language'}
+              onToggle={() => toggleDropdown('language')}
+              className="lang-dropdown"
+              toggleClassName="lang-dropdown-toggle"
+              menuClassName="lang-menu"
+            >
+              {LANGUAGES.map(({ code, menuLabel }) => (
+                <li key={code}>
                   <a
                     href="#"
-                    className="dropdown-toggle page-scroll"
+                    className="dropdown-text"
                     onClick={(e) => {
                       e.preventDefault();
-                      setIsDropdownOpen(!isDropdownOpen);
+                      handleLanguageChange(code);
                     }}
-                    role="button"
-                    aria-haspopup="true"
-                    aria-expanded={isDropdownOpen}
                   >
-                    Experience <span className="caret"></span>
+                    {menuLabel}
                   </a>
-                  <ul className="dropdown-menu">
-                    <li>
-                      <Link to="/photogallery" className="page-scroll dropdown-text" onClick={closeMenu}>
-                        Photo Gallery
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/videogallery" className="page-scroll dropdown-text" onClick={closeMenu}>
-                        Video Gallery
-                      </Link>
-                    </li>
-                    <li>
-                      <a href="#testimonial" className="page-scroll dropdown-text" onClick={(e) => handleHashLink(e, '#testimonial')}>
-                        Guest Reviews
-                      </a>
-                    </li>
-                  </ul>
                 </li>
-                <li>
-                  <a className="page-scroll" href="#findus" onClick={(e) => handleHashLink(e, '#findus')}>Location</a>
-                </li>
-                <li className={`dropdown lang-dropdown ${isLangDropdownOpen ? 'open' : ''}`}>
-                  <a
-                    href="#"
-                    className="dropdown-toggle lang-dropdown-toggle"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setIsLangDropdownOpen(!isLangDropdownOpen);
-                      setIsDropdownOpen(false);
-                    }}
-                    role="button"
-                    aria-haspopup="true"
-                    aria-expanded={isLangDropdownOpen}
-                  >
-                    <i className="bi bi-globe nav-lang-icon"></i>{' '}
-                    <span className="lang-text-label">
-                      {selectedLang === 'en' ? 'English' : selectedLang === 'hi' ? 'हिंदी' : 'বাংলা'}
-                    </span>{' '}
-                    <span className="caret"></span>
-                  </a>
-                  <ul className="dropdown-menu lang-menu">
-                    <li>
-                      <a href="#" className="dropdown-text" onClick={(e) => { e.preventDefault(); handleLangChange('en'); }}>
-                        English
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="dropdown-text" onClick={(e) => { e.preventDefault(); handleLangChange('hi'); }}>
-                        हिंदी (Hindi)
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="dropdown-text" onClick={(e) => { e.preventDefault(); handleLangChange('bn'); }}>
-                        বাংলা (Bengali)
-                      </a>
-                    </li>
-                  </ul>
-                </li>
-                <li className="nav-cta-item">
-                  <a href="#contact" className="btn nav-cta-btn" onClick={(e) => handleHashLink(e, '#contact')}>Plan Your Event</a>
-                </li>
-              </>
-            ) : (
-              <>
-                <li className="nav-home-item">
-                  <Link className="page-scroll" to="/" onClick={closeMenu}>Home</Link>
-                </li>
-                <li>
-                  <Link className="page-scroll" to="/#about" onClick={closeMenu}>About Us</Link>
-                </li>
-                <li>
-                  <Link className="page-scroll" to="/#features" onClick={closeMenu}>Features</Link>
-                </li>
-                <li className={`dropdown ${isDropdownOpen ? 'open' : ''}`}>
-                  <a
-                    href="#"
-                    className="dropdown-toggle page-scroll"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setIsDropdownOpen(!isDropdownOpen);
-                    }}
-                    role="button"
-                    aria-haspopup="true"
-                    aria-expanded={isDropdownOpen}
-                  >
-                    Experience <span className="caret"></span>
-                  </a>
-                  <ul className="dropdown-menu">
-                    <li>
-                      <Link to="/photogallery" className="page-scroll dropdown-text" onClick={closeMenu}>
-                        Photo Gallery
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/videogallery" className="page-scroll dropdown-text" onClick={closeMenu}>
-                        Video Gallery
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/#testimonial" className="page-scroll dropdown-text" onClick={closeMenu}>
-                        Guest Reviews
-                      </Link>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <Link className="page-scroll" to="/#findus" onClick={closeMenu}>Location</Link>
-                </li>
-                <li className={`dropdown lang-dropdown ${isLangDropdownOpen ? 'open' : ''}`}>
-                  <a
-                    href="#"
-                    className="dropdown-toggle lang-dropdown-toggle"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setIsLangDropdownOpen(!isLangDropdownOpen);
-                      setIsDropdownOpen(false);
-                    }}
-                    role="button"
-                    aria-haspopup="true"
-                    aria-expanded={isLangDropdownOpen}
-                  >
-                    <i className="bi bi-globe nav-lang-icon"></i>{' '}
-                    <span className="lang-text-label">
-                      {selectedLang === 'en' ? 'English' : selectedLang === 'hi' ? 'हिंदी' : 'বাংলা'}
-                    </span>{' '}
-                    <span className="caret"></span>
-                  </a>
-                  <ul className="dropdown-menu lang-menu">
-                    <li>
-                      <a href="#" className="dropdown-text" onClick={(e) => { e.preventDefault(); handleLangChange('en'); }}>
-                        English
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="dropdown-text" onClick={(e) => { e.preventDefault(); handleLangChange('hi'); }}>
-                        हिंदी (Hindi)
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="dropdown-text" onClick={(e) => { e.preventDefault(); handleLangChange('bn'); }}>
-                        বাংলা (Bengali)
-                      </a>
-                    </li>
-                  </ul>
-                </li>
-                <li className="nav-cta-item">
-                  <Link to="/#contact" className="btn nav-cta-btn" onClick={closeMenu}>Plan Your Event</Link>
-                </li>
-              </>
-            )}
+              ))}
+            </NavDropdown>
+            <li className="nav-cta-item">
+              <SectionLink hash="#contact" className="btn nav-cta-btn" onNavigate={closeMenu}>
+                Plan Your Event
+              </SectionLink>
+            </li>
           </ul>
         </div>
       </div>

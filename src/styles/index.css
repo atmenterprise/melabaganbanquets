@@ -1,0 +1,29 @@
+/*
+ * Style entry point. Order matters: later files override earlier ones.
+ */
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'swiper/css';
+@import 'swiper/css/pagination';
+
+/* Original site theme */
+@import './theme.css';
+
+/* Component and section styles */
+@import './base.css';
+@import './header.css';
+@import './subpage-header.css';
+@import './navbar.css';
+@import './typography.css';
+@import './modal.css';
+@import './features.css';
+@import './footer.css';
+@import './contact.css';
+@import './chatbox.css';
+@import './photo-gallery.css';
+@import './video-gallery.css';
+@import './about.css';
+@import './gallery-showcase.css';
+@import './testimonial.css';
+@import './find-us.css';
+@import './language-selector.css';
+@import './overrides.css';

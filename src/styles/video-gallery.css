@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Video Gallery Premium Showcase
+   ========================================================================== */
+.video-gallery-section {
+  padding: 60px 0 90px 0 !important;
+  background-color: transparent !important;
+  position: relative !important;
+}
+
+.video-gallery-section::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: radial-gradient(circle at 50% 20%, rgba(125, 20, 36, 0.06) 0%, transparent 60%) !important;
+  pointer-events: none !important;
+}
+
+.video-featured-card {
+  background: linear-gradient(135deg, rgba(20, 0, 5, 0.94) 0%, rgba(61, 10, 18, 0.9) 100%) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 252, 245, 0.12) !important;
+  border-radius: 24px !important;
+  padding: 35px !important;
+  margin-bottom: 50px !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.video-featured-card:hover {
+  border-color: rgba(230, 200, 117, 0.35) !important;
+  box-shadow: 0 30px 70px rgba(125, 20, 36, 0.25) !important;
+}
+
+.video-featured-header {
+  margin-bottom: 25px !important;
+  text-align: center !important;
+}
+
+.video-section-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(24px, 4vw, 36px) !important;
+  font-weight: 700 !important;
+  color: #FFFCF5 !important;
+  margin-top: 5px !important;
+  margin-bottom: 10px !important;
+  letter-spacing: 0.5px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+.video-section-subtitle {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 13px !important;
+  color: #E6C875 !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  display: block !important;
+}
+
+.video-iframe-wrapper {
+  position: relative !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6) !important;
+  border: 1px solid rgba(255, 252, 245, 0.08) !important;
+  background-color: #000 !important;
+}
+
+.video-grid-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 30px !important;
+}
+
+.video-grid-card {
+  background: linear-gradient(135deg, rgba(20, 0, 5, 0.9) 0%, rgba(61, 10, 18, 0.86) 100%) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 252, 245, 0.08) !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25) !important;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.video-grid-card:hover {
+  transform: translateY(-8px) !important;
+  background: linear-gradient(135deg, #7D1424 0%, #140005 100%) !important;
+  border-color: rgba(230, 200, 117, 0.35) !important;
+  box-shadow: 0 25px 50px rgba(125, 20, 36, 0.3) !important;
+}
+
+.video-grid-card .video-title-bar {
+  margin-bottom: 20px !important;
+}
+
+.video-grid-card .video-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(18px, 2.5vw, 22px) !important;
+  font-weight: 600 !important;
+  color: #FFFCF5 !important;
+  margin-top: 5px !important;
+  margin-bottom: 0 !important;
+  letter-spacing: 0.2px !important;
+}
+
+@media (max-width: 768px) {
+  .video-grid-row {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  
+  .video-featured-card {
+    padding: 20px 15px !important;
+  }
+  
+  .video-grid-card {
+    padding: 20px 15px !important;
+  }
+}
+
+/* Style rules for Premium Dark Background Sections (like galleries) */
+.bg-premium-dark {
+  background-color: #140005 !important;
+  color: #FFFCF5 !important;
+}
+
+.bg-premium-dark h2,
+.bg-premium-dark h3,
+.bg-premium-dark h4,
+.bg-premium-dark .video-section-title,
+.bg-premium-dark .video-title {
+  color: #FFFCF5 !important;
+}
+
+.bg-premium-dark p,
+.bg-premium-dark span,
+.bg-premium-dark li,
+.bg-premium-dark .video-section-subtitle,
+.bg-premium-dark .popup-info-description {
+  color: #FFFCF5 !important;
+}
+
+.bg-premium-dark a:not(.btn) {
+  color: #E6C875 !important;
+}
+
+.bg-premium-dark a:not(.btn):hover {
+  color: #FFFCF5 !important;
+  text-decoration: none !important;
+}
+
+/* Light Background specifically for Photo Gallery container */
+.bg-light-gallery {
+  background-color: #FFFCF5 !important; /* Cream light background */
+}
