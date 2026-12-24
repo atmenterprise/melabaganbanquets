@@ -110,6 +110,7 @@
   }
 
   .feature:first-child {
+    min-height: clamp(440px, 60vw, 600px);
     grid-area: span 1 / span 2;
   }
 }

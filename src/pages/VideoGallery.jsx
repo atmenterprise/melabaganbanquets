@@ -1,29 +1,48 @@
+import GalleryFilters from '../components/common/GalleryFilters';
 import VimeoEmbed from '../components/common/VimeoEmbed';
 import SubpageHeader from '../components/SubpageHeader';
-import { siteConfig } from '../config';
+import { events } from '../data/events';
+import { videos } from '../data/videos';
+import { useGalleryFilter } from '../hooks/useGalleryFilter';
+
+const GROUPS = [
+  { id: 'venue', title: 'The Venue', videos: videos.filter((video) => !video.event) },
+  ...events.map(({ id, title }) => ({ id, title, videos: videos.filter((video) => video.event === id) })),
+].filter((group) => group.videos.length > 0);
+
+const FILTERS = [
+  { id: null, title: 'All Videos', count: videos.length },
+  ...GROUPS.map((group) => ({ id: group.id, title: group.title, count: group.videos.length })),
+];
 
 export default function VideoGallery() {
+  const [filter, selectFilter] = useGalleryFilter(FILTERS, '#videogallery');
+  const groups = GROUPS.filter(({ id }) => filter.id === null || id === filter.id);
+
   return (
     <>
       <SubpageHeader title="Video Gallery" subtitle="Take a walk through the venue before you visit" />
       <section id="videogallery" className="video-gallery">
+        <GalleryFilters label="Filter videos" filters={FILTERS} selectedId={filter.id} onSelect={selectFilter} />
         <div className="container">
-          <h2>{siteConfig.title} Walk Through</h2>
-          <VimeoEmbed
-            videoId="1043938587"
-            title="Melabagan Banquets Site Walkthrough"
-            params={{ title: 0, byline: 0, portrait: 0 }}
-          />
-          <div className="video-grid">
-            <div>
-              <h3>Aerial & Drone Footage</h3>
-              <VimeoEmbed videoId="1043938617" title="Melabagan Banquets Aerial View" />
+          {groups.map((group) => (
+            <div className="gallery-group" key={group.id}>
+              <h2>{group.title}</h2>
+              <div className="video-grid">
+                {group.videos.map(({ vimeoId, title, playerTitle, length }) => (
+                  <div key={vimeoId}>
+                    <VimeoEmbed videoId={vimeoId} title={playerTitle} params={{ title: 0, byline: 0, portrait: 0 }} />
+                    <div className="video-caption">
+                      <h3>{title}</h3>
+                      <span>
+                        <i className="bi bi-clock"></i> <span>{length}</span>
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div>
-              <h3>Ayush & Meghana Engagement</h3>
-              <VimeoEmbed videoId="1130382537" title="Ayush & Meghana Engagement Story at Melabagan Banquets" />
-            </div>
-          </div>
+          ))}
         </div>
       </section>
     </>

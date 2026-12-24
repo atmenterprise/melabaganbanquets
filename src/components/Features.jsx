@@ -18,10 +18,10 @@ export default function Features() {
               {/* The first feature is the hall itself, shown large with a photo */}
               {index === 0 ? (
                 <Photo
-                  src="/img/web/gallery/5.jpg"
+                  src="/img/web/tiles/6.jpg"
                   alt=""
                   sizes="(max-width: 1000px) 100vw, 50vw"
-                  position="42% 50%"
+                  position="50% 62%"
                 />
               ) : (
                 <i className={`bi ${feature.icon} feature-icon`}></i>

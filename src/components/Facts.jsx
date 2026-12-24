@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'motion/react';
+import { useRef } from 'react';
 import { cyclingFacts, fixedFacts } from '../data/facts';
+import { useCycle } from '../hooks/useCycle';
 import CountUp from './common/CountUp';
 
 const STEP = 3000; // One place changes at each step, in turn
@@ -12,25 +12,10 @@ const STEP = 3000; // One place changes at each step, in turn
  */
 export default function Facts({ isPaused }) {
   const ref = useRef(null);
-  const isInView = useInView(ref);
-  const isStill = useReducedMotion();
-  const [isHovered, setIsHovered] = useState(false);
-  const [step, setStep] = useState(0);
-  const isRunning = isInView && !isStill && !isPaused && !isHovered;
-
-  useEffect(() => {
-    if (!isRunning) return undefined;
-    const interval = setInterval(() => setStep((current) => current + 1), STEP);
-    return () => clearInterval(interval);
-  }, [isRunning]);
+  const { step, hoverProps } = useCycle(ref, STEP, isPaused);
 
   return (
-    <ul
-      className="facts"
-      ref={ref}
-      onPointerEnter={(e) => setIsHovered(e.pointerType === 'mouse')}
-      onPointerLeave={() => setIsHovered(false)}
-    >
+    <ul className="facts" ref={ref} {...hoverProps}>
       {fixedFacts.map(({ value, label }) => (
         <li key={value}>
           <strong>

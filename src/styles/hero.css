@@ -86,7 +86,7 @@
   }
 }
 
-.collage a {
+.collage-tile {
   position: relative;
   display: block;
   height: 100%;
@@ -103,11 +103,39 @@
   transition: transform 0.8s ease;
 }
 
-.collage a:hover img {
+.collage-tile:hover img {
   transform: scale(1.05);
 }
 
+/* The new photo settles in over the previous one, which stays until the next change */
+.collage-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.collage-slide.is-previous {
+  visibility: visible;
+}
+
+.collage-slide.is-current {
+  z-index: 1;
+  visibility: visible;
+}
+
+.collage-slide.is-entering {
+  animation: slide-in 1.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
 .collage-drift {
+  position: relative;
   display: block;
   height: 100%;
   animation: drift 18s ease-in-out infinite alternate;
@@ -159,18 +187,6 @@
 
 .collage-pause:hover {
   color: var(--sindoor);
-}
-
-.collage-label {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  padding: 4px 13px;
-  border-radius: 20px;
-  background: rgb(255 255 255 / 0.94);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
 }
 
 /* The venue at a glance */

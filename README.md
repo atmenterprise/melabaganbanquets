@@ -12,8 +12,8 @@ The website of [Melabagan Banquets](https://www.melabaganbanquets.com), a weddin
 ## Features
 
 - **Home page** with events, venue introduction, features, guest reviews, location map, contact section and Instagram feed
-- **Animated logo** with a full-screen opening once per visit, and animated alpona artwork, event drawings and string lights, drawn as SVG
-- **Photo gallery** with a full-screen viewer, and a **video gallery** with Vimeo players
+- **Animated logo** with a full-screen opening once per visit, a flower in the navigation bar that blooms as the page is scrolled, and animated alpona artwork, event drawings and string lights, drawn as SVG
+- **Photo gallery** grouped and filtered by event, with a full-screen viewer, and a **video gallery** with filters and Vimeo players
 - **Enquiry form** (Formspree) and **site tour booking** (Calendly)
 - **Mela, the chat assistant**, with built-in answers to common questions
 - **English, Hindi and Bengali** through Google Translate
@@ -78,11 +78,12 @@ src/
 | --- | --- |
 | Phone numbers, email, social and booking links | `src/config.js` |
 | Guest reviews | `src/data/reviews.js` |
-| First page photos | `src/data/heroPhotos.js` |
+| First page photos | `src/data/heroPhotos.js` (each tile changes between its photos) |
 | Facts and features under them | `src/data/facts.js` |
 | Events on the home page and in the enquiry form | `src/data/events.js` |
 | Venue features | `src/data/features.js` |
 | Photo gallery | `src/data/galleryImages.js` |
+| Video gallery | `src/data/videos.js` |
 | Chat assistant replies | `src/data/chatResponses.js` |
 | FAQ, privacy policy, disclaimer | `src/components/*Content.jsx` |
 
@@ -96,7 +97,11 @@ Resize photos before adding them, so the page stays fast. On macOS:
 sips -Z 2000 -s format jpeg -s formatOptions 80 photo.jpg --out public/img/web/gallery/27.jpg
 ```
 
-Run `npm run images` to create the WebP copies, then add an entry to `src/data/galleryImages.js`.
+Run `npm run images` to create the WebP copies, then add an entry to `src/data/galleryImages.js` with the events it suits.
+
+### Changing a first page tile photo
+
+The tiles use their own copies, cropped around the subject, straightened and colour corrected. Add the photo's settings to `scripts/tile-photos.mjs`, run `npm run images`, then list it in `src/data/heroPhotos.js` as `/img/web/tiles/<number>.jpg`.
 
 ### Photo colours and crops
 

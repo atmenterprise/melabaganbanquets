@@ -4,10 +4,11 @@ import { siteConfig } from '../config';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCurrentSection } from '../hooks/useCurrentSection';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import { useScrollSteps } from '../hooks/useScrollSteps';
 import { isIntroPending, markIntroSeen } from '../utils/intro';
+import BloomMark from './BloomMark';
 import SectionLink from './common/SectionLink';
 import LogoIntro from './LogoIntro';
-import Monogram from './Monogram';
 
 const LANGUAGES = [
   { code: 'en', label: 'English', menuLabel: 'English' },
@@ -51,10 +52,9 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(() => window.scrollY > SLIM_FROM);
   const [isIntroPlaying, setIsIntroPlaying] = useState(isIntroPending);
   const [isIntroCovering, setIsIntroCovering] = useState(isIntroPending); // Until the page starts to show
-  const [hadIntro] = useState(isIntroPending);
-  const [logoReplays, setLogoReplays] = useState(0);
   const { pathname } = useLocation();
   const section = useCurrentSection();
+  const openPetals = useScrollSteps(8);
   const isGalleryPage = pathname === '/photogallery' || pathname === '/videogallery';
 
   const closeMenu = useCallback(() => {
@@ -62,12 +62,7 @@ export default function Navbar() {
     setOpenDropdown(null);
   }, []);
 
-  const replayLogo = useCallback(() => setLogoReplays((count) => count + 1), []);
-
-  const handleIntroReveal = useCallback(() => {
-    setIsIntroCovering(false);
-    replayLogo();
-  }, [replayLogo]);
+  const handleIntroReveal = useCallback(() => setIsIntroCovering(false), []);
 
   const handleIntroDone = useCallback(() => {
     markIntroSeen();
@@ -128,13 +123,11 @@ export default function Navbar() {
           className="navbar-brand notranslate"
           to="/"
           onClick={closeMenu}
-          onMouseEnter={replayLogo}
-          onFocus={replayLogo}
           aria-label="Melabagan Banquets home"
         >
           <span className="navbar-mark">
-            {/* After the opening, the logo is drawn as the page starts to show */}
-            <Monogram key={logoReplays} isAnimated={!hadIntro || logoReplays > 0} />
+            {/* After the opening, the flower is drawn as the page starts to show */}
+            <BloomMark openPetals={openPetals} isAnimated={!isIntroCovering} />
           </span>
           <span className="navbar-name" aria-hidden="true">
             <span>Melabagan</span> <span>Banquets</span>

@@ -2,14 +2,17 @@
  * Creates the WebP copies used by src/components/common/Photo.jsx, with the
  * colours and crops from photo-grades.mjs. The original JPGs are not changed.
  * Run `npm run images` after adding or replacing a JPG in public/img/web, or
- * after changing a setting.
+ * after changing a setting. The first page tiles get their own straightened and
+ * centred copies in public/img/web/tiles, with the settings from tile-photos.mjs.
  */
-import { readdir } from 'node:fs/promises';
+import { mkdir, readdir } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import sharp from 'sharp';
-import { getCrop, getTurn, gradePixels } from './photo-grades.mjs';
+import { getCrop, getGrade, getTurn, gradePixels } from './photo-grades.mjs';
+import { straightenTile, TILES } from './tile-photos.mjs';
 
 const ROOT = 'public/img/web';
+const TILE_ROOT = `${ROOT}/tiles`;
 const WIDTHS = [800, 1600]; // Keep in sync with Photo.jsx
 
 /** Upright photo, turned by `degrees` and trimmed so that no empty corners show. */
@@ -39,7 +42,7 @@ for (const file of files) {
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  gradePixels(data, id);
+  gradePixels(data, getGrade(id));
 
   await Promise.all(
     WIDTHS.map((width) =>
@@ -51,4 +54,32 @@ for (const file of files) {
   );
 }
 
-console.log(`Created ${files.length * WIDTHS.length} images from ${files.length} photos.`);
+const tiles = Object.entries(TILES);
+const TILE_LOOK = { contrast: 0.18, colours: { red: 1.05, yellow: 1, green: 0.85, blue: 0.9, purple: 0.9 } };
+await mkdir(TILE_ROOT, { recursive: true });
+
+for (const [id, { from = id, corners, ...own }] of tiles) {
+  const settings = { ...TILES[from], ...own };
+  // Full tonal range first: the darkest parts become black, the brightest white
+  const { data, info } = await sharp(join(ROOT, 'gallery', `${from}.jpg`))
+    .rotate()
+    .removeAlpha()
+    .normalise({ lower: 0.5, upper: 99.5 })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const tile = straightenTile(data, info.width, info.height, corners);
+  gradePixels(tile.data, { ...TILE_LOOK, ...settings, colours: { ...TILE_LOOK.colours, ...settings.colours } });
+
+  await Promise.all(
+    WIDTHS.map((width) =>
+      sharp(tile.data, { raw: { width: tile.width, height: tile.height, channels: 3 } })
+        .resize({ width, withoutEnlargement: true })
+        .sharpen({ sigma: 0.8, m1: 0.4, m2: 1.6 })
+        .webp({ quality: 82 })
+        .toFile(join(TILE_ROOT, `${id}-${width}.webp`)),
+    ),
+  );
+}
+
+const photoCount = files.length + tiles.length;
+console.log(`Created ${photoCount * WIDTHS.length} images: ${files.length} photos and ${tiles.length} home page tiles.`);

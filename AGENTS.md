@@ -29,7 +29,7 @@ There is no test suite. Before finishing a change, run `npm run lint` and `npm r
 - **Routes live in two places.** A new route in `src/App.jsx` must also be added to `ROUTES` in `vite.config.js`, or opening its URL directly returns a 404 status.
 - **Styles are plain CSS, one file per section.** Use the colours, fonts and sizes in `src/styles/tokens.css`. `!important` is only for third-party widgets (`third-party.css`) and reduced motion. Import new files in `index.css`.
 - **Photos need WebP copies.** `Photo.jsx` loads `-800.webp` and `-1600.webp` files, so a JPG without them shows as broken.
-- **Photo colours are applied to the WebP copies only.** Change them in `scripts/photo-grades.mjs`, then run `npm run images`. Never edit the original JPGs.
+- **Photo colours are applied to the WebP copies only.** Change them in `scripts/photo-grades.mjs`, then run `npm run images`. Never edit the original JPGs. The first page tiles have their own straightened copies, set in `scripts/tile-photos.mjs`.
 - **The logo opening plays once per visit** (`LogoIntro.jsx`, `utils/intro.js`). Open a new tab to see it again; its timings are repeated in `intro.css`.
 - **Repeating animations need the `loop` class** and a parent that gets `is-offscreen` when out of view. That is what pauses them off screen and from the header's pause button (`motifs.css`).
 - **Google Analytics loads from `utils/analytics.js`**, not `index.html`, so that the visitor's cookie choice applies to it. It is on until they decline. Do not add tracking elsewhere.
