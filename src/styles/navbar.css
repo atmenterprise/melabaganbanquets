@@ -48,11 +48,7 @@
   transition: opacity 0.4s;
 }
 
-/* The opening brings the logo to its place, then the name appears */
-.navbar.is-intro .navbar-mark {
-  visibility: hidden;
-}
-
+/* The name appears as the opening dissolves */
 .navbar.is-intro .navbar-name {
   opacity: 0;
 }

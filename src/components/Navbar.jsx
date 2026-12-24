@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../config';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
@@ -50,9 +50,9 @@ export default function Navbar() {
   const [language, setLanguage] = useState('en');
   const [isScrolled, setIsScrolled] = useState(() => window.scrollY > SLIM_FROM);
   const [isIntroPlaying, setIsIntroPlaying] = useState(isIntroPending);
+  const [isIntroCovering, setIsIntroCovering] = useState(isIntroPending); // Until the page starts to show
   const [hadIntro] = useState(isIntroPending);
   const [logoReplays, setLogoReplays] = useState(0);
-  const markRef = useRef(null);
   const { pathname } = useLocation();
   const section = useCurrentSection();
   const isGalleryPage = pathname === '/photogallery' || pathname === '/videogallery';
@@ -61,6 +61,13 @@ export default function Navbar() {
     setIsMenuOpen(false);
     setOpenDropdown(null);
   }, []);
+
+  const replayLogo = useCallback(() => setLogoReplays((count) => count + 1), []);
+
+  const handleIntroReveal = useCallback(() => {
+    setIsIntroCovering(false);
+    replayLogo();
+  }, [replayLogo]);
 
   const handleIntroDone = useCallback(() => {
     markIntroSeen();
@@ -99,8 +106,6 @@ export default function Navbar() {
     applyTranslateLanguage(code);
   };
 
-  const replayLogo = () => setLogoReplays((count) => count + 1);
-
   const linkTo = (hash, label) => (
     <li className={section === hash.slice(1) ? 'is-current' : ''}>
       <SectionLink hash={hash} onNavigate={closeMenu}>
@@ -113,7 +118,7 @@ export default function Navbar() {
     'navbar',
     isScrolled ? 'is-slim' : '',
     isMenuOpen ? 'is-open' : '',
-    isIntroPlaying ? 'is-intro' : '',
+    isIntroCovering ? 'is-intro' : '',
   ];
 
   return (
@@ -127,8 +132,8 @@ export default function Navbar() {
           onFocus={replayLogo}
           aria-label="Melabagan Banquets home"
         >
-          <span className="navbar-mark" ref={markRef}>
-            {/* The opening already ends with the logo being drawn */}
+          <span className="navbar-mark">
+            {/* After the opening, the logo is drawn as the page starts to show */}
             <Monogram key={logoReplays} isAnimated={!hadIntro || logoReplays > 0} />
           </span>
           <span className="navbar-name" aria-hidden="true">
@@ -214,7 +219,7 @@ export default function Navbar() {
           </ul>
         </div>
       </div>
-      {isIntroPlaying && <LogoIntro targetRef={markRef} onDone={handleIntroDone} />}
+      {isIntroPlaying && <LogoIntro onReveal={handleIntroReveal} onDone={handleIntroDone} />}
     </nav>
   );
 }

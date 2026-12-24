@@ -64,9 +64,9 @@ function Branch({ delay }) {
 
 /**
  * Venue logo: the leaf wreath with the name inside. It draws itself the first
- * time it is seen. `hasShimmer` sends a golden light across the name.
+ * time it is seen.
  */
-export default function Logo({ hasShimmer = false }) {
+export default function Logo() {
   const ref = useRef(null);
   const isSeen = useInView(ref, { once: true, amount: 0.3 });
 
@@ -84,7 +84,7 @@ export default function Logo({ hasShimmer = false }) {
         <g transform="rotate(180 250 250)">
           <Branch delay={0.15} />
         </g>
-        <g className={`logo-name ${hasShimmer ? 'has-shimmer' : ''}`} textAnchor="middle">
+        <g className="logo-name" textAnchor="middle">
           <text x="250" y="236" textLength="306" lengthAdjust="spacingAndGlyphs">
             Melabagan
           </text>
@@ -92,22 +92,6 @@ export default function Logo({ hasShimmer = false }) {
             Banquets
           </text>
         </g>
-        {hasShimmer && (
-          <linearGradient id="logo-shimmer" gradientUnits="userSpaceOnUse" x1="-60" y1="180" x2="80" y2="220">
-            <stop offset="0" stopColor="#fff" />
-            <stop offset="0.5" stopColor="#f7a81b" />
-            <stop offset="1" stopColor="#fff" />
-            <animateTransform
-              attributeName="gradientTransform"
-              type="translate"
-              from="0"
-              to="480"
-              begin="1s"
-              dur="0.9s"
-              fill="freeze"
-            />
-          </linearGradient>
-        )}
       </svg>
     </span>
   );

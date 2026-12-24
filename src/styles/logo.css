@@ -44,10 +44,6 @@
   font-size: 64px;
 }
 
-.logo-name.has-shimmer {
-  fill: url('#logo-shimmer');
-}
-
 /* Hidden until it is seen */
 .logo-mark.is-waiting {
   visibility: hidden;
