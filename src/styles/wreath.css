@@ -1,0 +1,70 @@
+/* Logo wreath in the navigation bar. Its gold leaves turn red as the page is scrolled. */
+.wreath {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--maroon);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 1.1s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.wreath-stem {
+  stroke-width: 3;
+}
+
+.wreath-twig circle {
+  fill: var(--maroon);
+  stroke: none;
+}
+
+/* Origins are set in WreathMark.jsx, at the point where each leaf meets the stem */
+.wreath-leaf,
+.wreath-leaf-ripe {
+  transform-box: view-box;
+}
+
+.wreath-leaf-gold {
+  fill: var(--marigold);
+  stroke: none;
+}
+
+.wreath-leaf-gold path:last-child {
+  fill: var(--marigold-light);
+}
+
+.wreath-leaf-ripe {
+  fill: var(--marigold);
+  stroke: none;
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wreath-leaf-ripe path:last-child {
+  fill: var(--sindoor);
+}
+
+.wreath-leaf.is-ripe .wreath-leaf-ripe {
+  transform: none;
+}
+
+/* Branches grow, then leaves open along them, as in the full logo */
+.wreath.is-animated .wreath-stem {
+  stroke-dasharray: 1;
+  animation: logo-grow 1s ease-out both;
+}
+
+.wreath.is-animated .wreath-leaf {
+  animation: logo-open 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.wreath.is-animated .wreath-twig {
+  animation: logo-fade 0.5s 0.3s ease-out both;
+}
+
+/* Half a turn, so it comes to rest in the same shape */
+.navbar-brand:hover .wreath,
+.navbar-brand:focus-visible .wreath {
+  rotate: 180deg;
+}

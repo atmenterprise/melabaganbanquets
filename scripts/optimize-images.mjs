@@ -30,6 +30,19 @@ async function straighten(input, degrees) {
   return sharp(turned.data).extract({ left, top, width, height }).png({ compressionLevel: 1 }).toBuffer();
 }
 
+/** Blur the `areas` of a photo, each [left, top, right, bottom] in percent. */
+async function soften(input, areas) {
+  const upright = await sharp(input).rotate().png({ compressionLevel: 1 }).toBuffer();
+  const { width, height } = await sharp(upright).metadata();
+  const patches = areas.map(async ([x1, y1, x2, y2]) => {
+    const left = Math.round((x1 / 100) * width);
+    const top = Math.round((y1 / 100) * height);
+    const area = { left, top, width: Math.round((x2 / 100) * width) - left, height: Math.round((y2 / 100) * height) - top };
+    return { input: await sharp(upright).extract(area).blur(width / 80).png().toBuffer(), left, top };
+  });
+  return sharp(upright).composite(await Promise.all(patches)).png({ compressionLevel: 1 }).toBuffer();
+}
+
 const files = (await readdir(ROOT, { recursive: true })).filter((file) => file.endsWith('.jpg'));
 
 for (const file of files) {
@@ -58,10 +71,11 @@ const tiles = Object.entries(TILES);
 const TILE_LOOK = { contrast: 0.18, colours: { red: 1.05, yellow: 1, green: 0.85, blue: 0.9, purple: 0.9 } };
 await mkdir(TILE_ROOT, { recursive: true });
 
-for (const [id, { from = id, corners, ...own }] of tiles) {
+for (const [id, { from = id, corners, soften: areas, ...own }] of tiles) {
   const settings = { ...TILES[from], ...own };
   // Full tonal range first: the darkest parts become black, the brightest white
-  const { data, info } = await sharp(join(ROOT, 'gallery', `${from}.jpg`))
+  const input = join(ROOT, 'gallery', `${from}.jpg`);
+  const { data, info } = await sharp(areas ? await soften(input, areas) : input)
     .rotate()
     .removeAlpha()
     .normalise({ lower: 0.5, upper: 99.5 })

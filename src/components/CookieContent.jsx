@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useUi } from '../context/uiContext';
 
 export default function CookieContent({ closeModal }) {
-  const { openModal, cookieChoice, chooseCookies } = useUi();
+  const { cookieChoice, chooseCookies } = useUi();
   const [hasAnalytics, setHasAnalytics] = useState(cookieChoice !== 'declined');
 
   const save = () => {
@@ -38,9 +39,9 @@ export default function CookieContent({ closeModal }) {
       <p className="cookie-note">
         The map, videos, Instagram feed, translation and booking calendar come from other companies, which may set their
         own cookies. You can block those in your browser settings.{' '}
-        <button type="button" className="link-btn" onClick={() => openModal('privacy')}>
+        <Link to="/privacy" onClick={closeModal}>
           Read our privacy policy
-        </button>
+        </Link>
       </p>
 
       <button type="button" className="btn btn-red" onClick={save}>

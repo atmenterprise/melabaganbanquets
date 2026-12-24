@@ -54,38 +54,3 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-
-/* FAQ, privacy policy and disclaimer */
-.modal-inner-content h3 {
-  margin: 34px 0 14px;
-  color: var(--sindoor);
-}
-
-.modal-inner-content h3:first-child {
-  margin-top: 0;
-}
-
-.modal-inner-content a:not(.btn) {
-  color: var(--sindoor);
-}
-
-.disclaimer-subtitle {
-  margin: 22px 0 6px;
-  font-weight: 700;
-}
-
-.faq-icon-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.faq-icon-row p {
-  margin: 0;
-}
-
-.faq-icon-box img {
-  display: block;
-  width: 44px;
-  min-width: 44px;
-}

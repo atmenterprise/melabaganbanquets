@@ -94,19 +94,13 @@ export default function Footer() {
             <h3>Info & Policies</h3>
             <ul>
               <li>
-                <button type="button" className="link-btn" onClick={() => openModal('disclaimer')}>
-                  Disclaimer
-                </button>
+                <Link to="/disclaimer">Disclaimer</Link>
               </li>
               <li>
-                <button type="button" className="link-btn" onClick={() => openModal('privacy')}>
-                  Privacy Policy
-                </button>
+                <Link to="/privacy">Privacy Policy</Link>
               </li>
               <li>
-                <button type="button" className="link-btn" onClick={() => openModal('faq')}>
-                  FAQs
-                </button>
+                <Link to="/faqs">FAQs</Link>
               </li>
               <li>
                 <button type="button" className="link-btn" onClick={() => openModal('cookies')}>

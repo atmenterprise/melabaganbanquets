@@ -317,7 +317,7 @@
   }
 }
 
-/* Gallery page headers */
+/* Headers of all pages but the home page */
 .subpage-header {
   padding: clamp(36px, 5vw, 72px) 0 clamp(4px, 1vw, 12px);
 }

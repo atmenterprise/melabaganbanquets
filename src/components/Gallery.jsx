@@ -1,10 +1,27 @@
 import { Link } from 'react-router-dom';
+import { galleryImages } from '../data/galleryImages';
+import { videos } from '../data/videos';
 import Photo from './common/Photo';
 import SectionHeading from './common/SectionHeading';
 
-const TILES = [
-  { image: '16', alt: 'Stage for the couple with a carved sofa under an arch of flowers', position: '50% 90%' },
-  { image: 'flower-curtain', alt: 'Entrance with a curtain of hanging flowers and bright drapes' },
+const GALLERIES = [
+  {
+    to: '/photogallery',
+    title: 'Photo Gallery',
+    text: `${galleryImages.length} photos of the hall, the lawn and our decorations`,
+    action: 'Explore Collection',
+    image: '/img/web/tiles/photo-cover.jpg',
+    alt: 'Entrance with hanging flowers and bright drapes, leading to a Ganesha idol',
+  },
+  {
+    to: '/videogallery',
+    title: 'Video Gallery',
+    text: `${videos.length} videos, with a venue walk through and drone footage`,
+    action: 'Play Showcase',
+    image: '/img/web/tiles/video-cover.jpg',
+    alt: 'Lawn set with tables under a canopy of drapes and fairy lights',
+    isVideo: true,
+  },
 ];
 
 export default function Gallery() {
@@ -12,41 +29,24 @@ export default function Gallery() {
     <section id="gallery" className="gallery">
       <div className="container">
         <SectionHeading title="Experience the Magic of Melabagan Banquets" />
-        <div className="gallery-mosaic">
-          <Link to="/photogallery" className="tile tile-photos">
-            <Photo
-              src="/img/web/tiles/walkway.jpg"
-              alt="Walkway with flower arches, pink drapes and fairy lights"
-              position="50% 60%"
-              sizes="(max-width: 760px) 100vw, 60vw"
-            />
-            <span className="tile-label">
-              <strong>Photo Gallery</strong>
-              <span>
-                Explore Collection <i className="bi bi-arrow-right"></i>
+        <div className="gallery-cards">
+          {GALLERIES.map(({ to, title, text, action, image, alt, isVideo }) => (
+            <Link key={to} to={to} className="gallery-card">
+              <span className="tile">
+                <Photo src={image} alt={alt} sizes="(max-width: 760px) 100vw, 50vw" />
+                {isVideo && (
+                  <span className="gallery-play">
+                    <i className="bi bi-play-fill"></i>
+                  </span>
+                )}
               </span>
-            </span>
-          </Link>
-          {TILES.map(({ image, alt, position }) => (
-            <Link key={image} to="/photogallery" className="tile">
-              <Photo src={`/img/web/tiles/${image}.jpg`} alt={alt} position={position} sizes="(max-width: 760px) 50vw, 25vw" />
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span className="btn btn-outline">
+                <span>{action}</span> <i className="bi bi-arrow-right"></i>
+              </span>
             </Link>
           ))}
-          <Link to="/videogallery" className="tile tile-videos">
-            <Photo
-              src="/img/web/tiles/canopy.jpg"
-              alt="Pink and white drapes with fairy lights over the lawn"
-              position="50% 60%"
-              sizes="(max-width: 760px) 100vw, 50vw"
-            />
-            <i className="bi bi-play-circle-fill tile-play"></i>
-            <span className="tile-label">
-              <strong>Video Gallery</strong>
-              <span>
-                Play Showcase <i className="bi bi-arrow-right"></i>
-              </span>
-            </span>
-          </Link>
         </div>
       </div>
     </section>

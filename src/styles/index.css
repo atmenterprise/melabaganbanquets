@@ -16,7 +16,7 @@
 @import './base.css';
 @import './motifs.css';
 @import './logo.css';
-@import './bloom.css';
+@import './wreath.css';
 @import './navbar.css';
 @import './hero.css';
 @import './intro.css';
@@ -28,6 +28,7 @@
 @import './find-us.css';
 @import './contact.css';
 @import './footer.css';
+@import './info-page.css';
 @import './modal.css';
 @import './cookies.css';
 @import './chatbox.css';

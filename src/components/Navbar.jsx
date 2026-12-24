@@ -4,11 +4,10 @@ import { siteConfig } from '../config';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCurrentSection } from '../hooks/useCurrentSection';
 import { useEscapeKey } from '../hooks/useEscapeKey';
-import { useScrollSteps } from '../hooks/useScrollSteps';
 import { isIntroPending, markIntroSeen } from '../utils/intro';
-import BloomMark from './BloomMark';
 import SectionLink from './common/SectionLink';
 import LogoIntro from './LogoIntro';
+import WreathMark from './WreathMark';
 
 const LANGUAGES = [
   { code: 'en', label: 'English', menuLabel: 'English' },
@@ -54,7 +53,6 @@ export default function Navbar() {
   const [isIntroCovering, setIsIntroCovering] = useState(isIntroPending); // Until the page starts to show
   const { pathname } = useLocation();
   const section = useCurrentSection();
-  const openPetals = useScrollSteps(8);
   const isGalleryPage = pathname === '/photogallery' || pathname === '/videogallery';
 
   const closeMenu = useCallback(() => {
@@ -126,8 +124,8 @@ export default function Navbar() {
           aria-label="Melabagan Banquets home"
         >
           <span className="navbar-mark">
-            {/* After the opening, the flower is drawn as the page starts to show */}
-            <BloomMark openPetals={openPetals} isAnimated={!isIntroCovering} />
+            {/* After the opening, the wreath grows as the page starts to show */}
+            <WreathMark isAnimated={!isIntroCovering} />
           </span>
           <span className="navbar-name" aria-hidden="true">
             <span>Melabagan</span> <span>Banquets</span>

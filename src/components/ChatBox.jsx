@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useUi } from '../context/uiContext';
 import { getChatResponse, GREETING, QUICK_ACTIONS } from '../data/chatResponses';
 import { scrollToElement } from '../utils/scroll';
 
 let nextMessageId = 1;
-const createMessage = (sender, text) => ({ id: nextMessageId++, sender, text });
+const createMessage = (sender, text, link) => ({ id: nextMessageId++, sender, text, link });
 
 export default function ChatBox() {
-  const { openModal, setContactTab } = useUi();
+  const { setContactTab } = useUi();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [messages, setMessages] = useState(() => [createMessage('bot', GREETING)]);
@@ -25,19 +27,17 @@ export default function ChatBox() {
   };
 
   const runPageAction = (type) => {
-    if (type === 'faq') {
-      openModal('faq');
-    } else if (scrollToElement('#contact')) {
-      // Switch tabs once the smooth scroll has mostly finished
-      setTimeout(() => setContactTab(type === 'tour' ? 'visit' : 'form'), 600);
-    }
+    // The contact section is on the home page
+    if (!scrollToElement('#contact')) navigate('/#contact');
+    // Switch tabs once the smooth scroll has mostly finished
+    setTimeout(() => setContactTab(type === 'tour' ? 'visit' : 'form'), 600);
   };
 
   const handleSend = (query) => {
     if (!query.trim()) return;
 
-    const { reply, action } = getChatResponse(query);
-    setMessages((prev) => [...prev, createMessage('user', query), createMessage('bot', reply)]);
+    const { reply, link, action } = getChatResponse(query);
+    setMessages((prev) => [...prev, createMessage('user', query), createMessage('bot', reply, link)]);
     setInput('');
     if (action) setTimeout(() => runPageAction(action.type), action.delay);
   };
@@ -107,7 +107,14 @@ export default function ChatBox() {
                     <i className="bi bi-stars"></i>
                   </div>
                 )}
-                <div className="chatbox-msg-bubble">{msg.text}</div>
+                <div className="chatbox-msg-bubble">
+                  <span>{msg.text}</span>
+                  {msg.link && (
+                    <Link to={msg.link.to} onClick={closeChat}>
+                      {msg.link.label}
+                    </Link>
+                  )}
+                </div>
               </div>
             ))}
 

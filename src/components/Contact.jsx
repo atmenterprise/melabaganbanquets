@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { siteConfig } from '../config';
 import { useUi } from '../context/uiContext';
 import { events } from '../data/events';
@@ -28,7 +29,7 @@ function QuickCard({ href, icon, title, text, isExternal = false }) {
 }
 
 function EnquiryForm() {
-  const { openModal, eventType, setEventType } = useUi();
+  const { eventType, setEventType } = useUi();
 
   return (
     <>
@@ -76,9 +77,10 @@ function EnquiryForm() {
       <p className="form-disclaimer">
         By Clicking on the Submit button, you are agreeing to sharing your name, phone and email with {siteConfig.title}
         . Read More on our privacy and data protection policies{' '}
-        <button type="button" className="link-btn" onClick={() => openModal('privacy')}>
+        {/* In a new tab, so that a half-filled form is not lost */}
+        <Link to="/privacy" target="_blank">
           here
-        </button>
+        </Link>
         .
       </p>
     </>

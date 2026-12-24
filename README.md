@@ -12,13 +12,13 @@ The website of [Melabagan Banquets](https://www.melabaganbanquets.com), a weddin
 ## Features
 
 - **Home page** with events, venue introduction, features, guest reviews, location map, contact section and Instagram feed
-- **Animated logo** with a full-screen opening once per visit, a flower in the navigation bar that blooms as the page is scrolled, and animated alpona artwork, event drawings and string lights, drawn as SVG
+- **Animated logo** with a full-screen opening once per visit, a small logo wreath in the navigation bar whose gold leaves turn red as the page is scrolled, and animated alpona artwork, event drawings and string lights, drawn as SVG
 - **Photo gallery** grouped and filtered by event, with a full-screen viewer, and a **video gallery** with filters and Vimeo players
 - **Enquiry form** (Formspree) and **site tour booking** (Calendly)
 - **Mela, the chat assistant**, with built-in answers to common questions
 - **English, Hindi and Bengali** through Google Translate
 - **Instagram feed** through Tagembed
-- FAQ, privacy policy and disclaimer pop-ups
+- **FAQ, privacy policy and disclaimer** pages
 
 ## Tech stack
 
@@ -56,7 +56,7 @@ npm run dev
 ```text
 public/              Files served as they are
   CNAME              Custom domain for GitHub Pages
-  img/               Logos and icons
+  img/               Logos
   img/web/           Photos (JPG originals and their WebP copies)
 scripts/             Image optimisation and photo colours
 docs/design/         Design plans
@@ -66,7 +66,7 @@ src/
   context/           Shared UI state (open pop-up, contact tab, selected event)
   data/              Content: events, features, gallery, reviews, chat replies
   hooks/             Reusable React hooks
-  pages/             Home, PhotoGallery, VideoGallery
+  pages/             Home, PhotoGallery, VideoGallery, Faqs, Privacy, Disclaimer
   styles/            tokens.css (colours, fonts), base.css and one file per section
   utils/             Small helpers
   config.js          Contact details and external links
@@ -85,7 +85,7 @@ src/
 | Photo gallery | `src/data/galleryImages.js` |
 | Video gallery | `src/data/videos.js` |
 | Chat assistant replies | `src/data/chatResponses.js` |
-| FAQ, privacy policy, disclaimer | `src/components/*Content.jsx` |
+| FAQ, privacy policy, disclaimer | `src/pages/Faqs.jsx`, `Privacy.jsx` and `Disclaimer.jsx` (update the date on the last two) |
 
 The street address appears in `FindUs.jsx`, `Footer.jsx` and `src/data/chatResponses.js`.
 

@@ -3,7 +3,7 @@ import { getCookieChoice, saveCookieChoice } from '../utils/analytics';
 import { UiContext } from './uiContext';
 
 export default function UiProvider({ children }) {
-  const [activeModal, setActiveModal] = useState(null); // 'disclaimer' | 'privacy' | 'faq' | 'cookies' | null
+  const [activeModal, setActiveModal] = useState(null); // 'cookies' | null
   const [contactTab, setContactTab] = useState('form'); // 'form' | 'visit'
   const [eventType, setEventType] = useState(''); // Event selected in the enquiry form
   const [cookieChoice, setCookieChoice] = useState(getCookieChoice); // 'accepted' | 'declined' | null

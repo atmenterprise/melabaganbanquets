@@ -40,43 +40,98 @@
   font: 400 clamp(22px, 2.4vw, 32px) / 1.15 var(--font-heading);
 }
 
-.tile-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -60%;
-  font-size: 68px;
-  line-height: 1;
-}
-
 /* Home page */
 .gallery {
   padding-block: var(--section-space);
 }
 
-.gallery-mosaic {
+.gallery-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, clamp(210px, 23vw, 310px));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px clamp(20px, 3vw, 40px);
 }
 
-.tile-photos {
-  grid-area: span 2 / span 2;
+/* The title is below the picture, where it is easy to read */
+.gallery-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  column-gap: 20px;
+  color: inherit;
+  text-decoration: none;
 }
 
-.tile-videos {
-  grid-column: span 2;
+.gallery-card .tile {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 20px;
+}
+
+.gallery-card h3 {
+  font: 400 clamp(26px, 2.6vw, 36px) / 1.15 var(--font-heading);
+}
+
+.gallery-card p {
+  grid-column: 1;
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+
+.gallery-card .btn {
+  grid-area: 2 / 2 / span 2;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-card:hover .btn {
+  border-color: var(--sindoor);
+  background: var(--sindoor);
+  color: #fff;
+}
+
+.gallery-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gallery-play .bi {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 7vw, 92px);
+  aspect-ratio: 1;
+  padding-left: 0.1em; /* The triangle looks centred */
+  border-radius: 50%;
+  background: #fff;
+  color: var(--sindoor);
+  font-size: clamp(36px, 4vw, 52px);
+  box-shadow: var(--shadow);
+  transition: scale 0.3s ease;
+}
+
+.gallery-card:hover .gallery-play .bi {
+  scale: 1.08;
+}
+
+@media (max-width: 1000px) {
+  .gallery-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery-card .btn {
+    grid-area: auto;
+    justify-self: start;
+    margin-top: 16px;
+  }
 }
 
 @media (max-width: 760px) {
-  .gallery-mosaic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 300px 160px 240px;
-  }
-
-  .tile-photos {
-    grid-area: span 1 / span 2;
+  .gallery-cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

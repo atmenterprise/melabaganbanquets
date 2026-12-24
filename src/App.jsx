@@ -8,8 +8,11 @@ import MobileActionBar from './components/MobileActionBar';
 import Navbar from './components/Navbar';
 import ScrollToHash from './components/ScrollToHash';
 import UiProvider from './context/UiProvider';
+import Disclaimer from './pages/Disclaimer';
+import Faqs from './pages/Faqs';
 import Home from './pages/Home';
 import PhotoGallery from './pages/PhotoGallery';
+import Privacy from './pages/Privacy';
 import VideoGallery from './pages/VideoGallery';
 
 export default function App() {
@@ -26,6 +29,9 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/photogallery" element={<PhotoGallery />} />
                 <Route path="/videogallery" element={<VideoGallery />} />
+                <Route path="/faqs" element={<Faqs />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/disclaimer" element={<Disclaimer />} />
                 <Route path="*" element={<Home />} />
               </Routes>
             </main>

@@ -10,6 +10,8 @@
  *           around the subject, so it is in the centre
  *   neutral colour of something white or grey in the original, to remove the colour cast
  *   balance how much of the cast to remove, from 0 to 1 (some warmth is natural)
+ *   soften  parts to blur, each [left, top, right, bottom] in percent of the original,
+ *           such as a guest's name or face on a welcome board
  *   gain, lift, contrast, colours: see photo-grades.mjs
  */
 export const TILES = {
@@ -34,9 +36,9 @@ export const TILES = {
   24: { corners: [[9, 4], [100, 5.1], [100, 86.4], [9, 83.7]], neutral: [231, 233, 240], colours: { red: 1.08, yellow: 1.05 } },
   18: { corners: [[2, 14], [94, 14], [94, 94], [2, 94]], neutral: [212, 191, 110], balance: 0.35, lift: 1.05, colours: { red: 1.05, yellow: 0.95 } },
   // Home page gallery section (Gallery.jsx)
-  walkway: { from: 23, corners: [[3, 0], [97, 0], [97, 93], [3, 93]] },
-  'flower-curtain': { from: 17, corners: [[16.5, 0], [80.5, 0.8], [80.5, 62.8], [16.5, 62]] },
-  canopy: { from: 20, corners: [[0, 14], [100, 14], [100, 74], [0, 74]] },
+  // Both are cut above the watermark
+  'photo-cover': { from: 7, corners: [[0, 0], [100, 0], [100, 74.4], [0, 74.4]], soften: [[29.4, 67.3, 36.2, 82], [62.7, 69.2, 68.9, 82]], colours: { red: 0.95, yellow: 0.88, purple: 0.8 } },
+  'video-cover': { from: 8, corners: [[0, 0], [100, 0], [100, 74.4], [0, 74.4]], lift: 1.08, colours: { yellow: 0.95 } },
 };
 
 /** Copy the part between `corners` (in percent) into an upright rectangle. */
