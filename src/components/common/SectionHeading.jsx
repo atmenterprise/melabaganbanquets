@@ -1,14 +1,12 @@
-import SectionDivider from './SectionDivider';
+import { AlponaLine } from './Alpona';
 
-/** Centred section title with an optional subtitle and the decorative divider. */
-export default function SectionHeading({ title, subtitle, highlight = false }) {
+/** Section title with an alpona line and an optional subtitle. */
+export default function SectionHeading({ title, subtitle }) {
   return (
-    <div className="row">
-      <div className="col-lg-12 text-center">
-        <h2 className={`section-heading ${highlight ? 'highlight' : ''}`}>{title}</h2>
-        {subtitle && <h4 className="text-muted">{subtitle}</h4>}
-        <SectionDivider />
-      </div>
+    <div className="section-heading">
+      <h2>{title}</h2>
+      <AlponaLine />
+      {subtitle && <p>{subtitle}</p>}
     </div>
   );
 }

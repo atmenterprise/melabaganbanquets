@@ -1,164 +1,91 @@
-/* 9. Premium Global Modal Overlay & Box styling */
-.custom-modal-overlay {
+.modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100dvh;
-  background-color: rgba(20, 0, 5, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  z-index: 2500; /* High enough to render over standard navigation bars */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  box-sizing: border-box;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(40 4 10 / 0.72);
 }
 
-.custom-modal-box {
-  background-color: #FFFCF5;
-  border-radius: 20px;
-  border: 1px solid rgba(125, 20, 36, 0.15);
-  width: 100%;
-  max-width: 850px;
-  max-height: 85vh;
+.modal-box {
   display: flex;
   flex-direction: column;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(125, 20, 36, 0.15);
+  width: 100%;
+  max-width: 820px;
+  max-height: min(86dvh, 860px);
   overflow: hidden;
-  position: relative;
-  animation: modal-zoom-in 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border-radius: var(--radius);
+  background: var(--shola);
+  box-shadow: var(--shadow);
+  animation: modal-in 0.25s ease-out;
 }
 
-@keyframes modal-zoom-in {
+.modal-box:focus {
+  outline: none;
+}
+
+.modal-small {
+  max-width: 580px;
+}
+
+@keyframes modal-in {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(16px);
   }
 }
 
-.custom-modal-header {
-  padding: 20px 24px;
-  border-bottom: 1px solid rgba(125, 20, 36, 0.1);
+.modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #FFFCF5;
-  z-index: 2;
+  gap: 16px;
+  padding: 14px 14px 14px 26px;
+  border-bottom: 1px solid var(--line);
 }
 
-.custom-modal-title {
-  font-family: 'Playfair Display', serif !important;
-  font-size: clamp(20px, 3.5vw, 26px) !important;
-  font-weight: 700 !important;
-  color: #7D1424 !important;
-  margin: 0 !important;
-  text-align: left !important;
-  letter-spacing: 0.5px;
+.modal-header h2 {
+  font-size: clamp(22px, 3vw, 28px);
 }
 
-/* Exempt modal title from heading underline pseudo-elements */
-.custom-modal-title::after {
-  display: none !important;
+.modal-body {
+  padding: 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.custom-modal-close-btn {
-  background: none;
-  border: none;
-  font-size: 20px;
-  color: #7D1424;
-  cursor: pointer;
-  padding: 5px;
-  border-radius: 50%;
+/* FAQ, privacy policy and disclaimer */
+.modal-inner-content h3 {
+  margin: 34px 0 14px;
+  color: var(--sindoor);
+}
+
+.modal-inner-content h3:first-child {
+  margin-top: 0;
+}
+
+.modal-inner-content a:not(.btn) {
+  color: var(--sindoor);
+}
+
+.disclaimer-subtitle {
+  margin: 22px 0 6px;
+  font-weight: 700;
+}
+
+.faq-icon-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(125, 20, 36, 0.1);
+  gap: 16px;
 }
 
-.custom-modal-close-btn:hover {
-  background-color: rgba(125, 20, 36, 0.08);
-  transform: rotate(90deg);
+.faq-icon-row p {
+  margin: 0;
 }
 
-.custom-modal-body {
-  padding: 24px 24px 30px 24px;
-  overflow-y: auto;
-  flex: 1;
-  background-color: #FFFCF5;
-}
-
-.modal-inner-content {
-  color: #3d2b2e !important;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.modal-inner-content h3.highlight {
-  font-size: 20px !important;
-  color: #7D1424 !important;
-  margin-top: 25px;
-  margin-bottom: 15px;
-  border-bottom: 1px solid rgba(125, 20, 36, 0.1);
-  padding-bottom: 5px;
-}
-
-.modal-inner-content p {
-  color: #3d2b2e !important;
-  margin-bottom: 15px;
-}
-
-.modal-inner-content .disclaimer-subtitle {
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  background-color: rgba(125, 20, 36, 0.08) !important;
-  color: #7D1424 !important;
-  padding: 6px 12px !important;
-  border-left: 4px solid #7D1424 !important;
-  margin-top: 25px;
-  margin-bottom: 12px;
-}
-
-.modal-inner-content ul {
-  padding-left: 20px;
-  margin-bottom: 20px;
-}
-
-.modal-inner-content li {
-  margin-bottom: 8px;
-  color: #3d2b2e !important;
-}
-
-.modal-inner-content a.light {
-  color: #7D1424 !important;
-  font-weight: 600;
-  text-decoration: underline !important;
-}
-
-.modal-inner-content a.light:hover {
-  color: #a61c32 !important;
-}
-
-@media (max-width: 480px) {
-  .custom-modal-overlay {
-    padding: 10px;
-  }
-  .custom-modal-box {
-    max-height: 90vh;
-    border-radius: 12px;
-  }
-  .custom-modal-header {
-    padding: 15px;
-  }
-  .custom-modal-body {
-    padding: 15px;
-  }
+.faq-icon-box img {
+  display: block;
+  width: 44px;
+  min-width: 44px;
 }

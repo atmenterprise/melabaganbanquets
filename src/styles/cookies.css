@@ -1,0 +1,118 @@
+/* Notice, clear of the chat button on wide screens */
+.cookie-notice {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 950;
+  width: min(430px, calc(100% - 132px));
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.cookie-notice p {
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+.cookie-notice .btn-row {
+  align-items: center;
+}
+
+.cookie-notice .btn {
+  min-height: 44px;
+  padding: 8px 20px;
+}
+
+.cookie-notice .link-btn {
+  min-height: 44px;
+  text-decoration: underline;
+}
+
+/* Pop-up */
+.cookie-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cookie-option:first-child {
+  padding-top: 0;
+}
+
+.cookie-option h3 {
+  font-size: 22px;
+}
+
+.cookie-option p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
+
+.cookie-option > strong {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+label.cookie-option {
+  cursor: pointer;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 32px;
+  margin: 0;
+  appearance: none;
+  border-radius: 16px;
+  background: #857073;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.switch::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.2s;
+}
+
+.switch:checked {
+  background: var(--sindoor);
+}
+
+.switch:checked::before {
+  translate: 22px 0;
+}
+
+.cookie-note {
+  margin: 18px 0 22px;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.cookie-note .link-btn {
+  color: var(--sindoor);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .cookie-notice {
+    right: 12px;
+    bottom: calc(12px + var(--action-bar-height));
+    left: 12px;
+    width: auto;
+    padding: 16px;
+  }
+}

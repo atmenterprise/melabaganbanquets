@@ -8,14 +8,24 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/anek-bangla": "^5.3.1",
+    "@fontsource-variable/anek-devanagari": "^5.3.1",
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
+    "@fontsource/tiro-bangla": "^5.3.1",
+    "@fontsource/tiro-devanagari-hindi": "^5.3.1",
     "bootstrap-icons": "^1.13.2",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
-    "swiper": "^14.5.0"
+    "swiper": "^14.5.0",
+    "yet-another-react-lightbox": "^3.33.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -26,6 +36,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
+    "sharp": "^0.35.6",
     "vite": "^8.4.5"
   },
   "engines": {

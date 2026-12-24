@@ -36,7 +36,7 @@ export const galleryImages = [
       "Another stunning look inside the banquet hall, highlighting versatile seating arrangements and customizable mood lighting to match your event's theme.",
   },
   {
-    src: '/img/web/gallery/7.jpg',
+    src: '/img/web/gallery/17.jpg',
     title: 'Grand Entrance Decor',
     description:
       'A sample of our magnificent entrance styling, curated by expert decorators to give your guests a truly royal and memorable welcome to Melabagan.',
@@ -48,19 +48,19 @@ export const galleryImages = [
       'Our open lawn features dedicated, spacious areas for live food counters and interactive stalls, blending outdoor fresh-air dining with exceptional catering.',
   },
   {
-    src: '/img/web/gallery/9.jpg',
+    src: '/img/web/gallery/18.jpg',
     title: 'Instagram-Friendly Photo Zone',
     description:
       'A beautifully curated, picture-perfect backdrop designed specifically for selfie lovers and photography enthusiasts to capture unforgettable moments.',
   },
   {
-    src: '/img/web/gallery/10.jpg',
+    src: '/img/web/gallery/19.jpg',
     title: 'Exquisite Ceiling Details',
     description:
       "A close-up of our modern dropped ceiling, integrating advanced soundproofing and dimmable LED systems to control the hall's ambiance.",
   },
   {
-    src: '/img/web/gallery/11.jpg',
+    src: '/img/web/gallery/20.jpg',
     title: 'Grand Lawn Canopy Setup',
     description:
       'A look at our magnificent outdoor canopy installation over the open lawn, perfect for keeping your open-air celebrations elegant and weather-proof.',
@@ -94,5 +94,41 @@ export const galleryImages = [
     title: 'The Grand Celebrations Stage',
     description:
       'A majestic and versatile main stage backdrop, beautifully designed to host weddings, receptions, annaprashans, and milestone occasions.',
+  },
+  {
+    src: '/img/web/gallery/21.jpg',
+    title: 'Floral Mandap on the Lawn',
+    description:
+      'A lawn mandap crowned with roses and draped in deep orange, set for the wedding rituals under the evening lights.',
+  },
+  {
+    src: '/img/web/gallery/22.jpg',
+    title: 'Rose & Gold Reception Stage',
+    description:
+      'A reception stage covered in pink and white roses, with golden fans and a classic carved sofa for the couple.',
+  },
+  {
+    src: '/img/web/gallery/23.jpg',
+    title: 'Flower-Lined Walkway',
+    description:
+      'Flower arches, soft pink drapes and fairy lights lead guests from the entrance to the celebration.',
+  },
+  {
+    src: '/img/web/gallery/24.jpg',
+    title: 'Marigold Photo Corner',
+    description:
+      'Marigold strings, embroidered umbrellas and a yellow drape make a bright backdrop for pre-wedding rituals and family photos.',
+  },
+  {
+    src: '/img/web/gallery/25.jpg',
+    title: 'Balloon Stage for Little Ones',
+    description:
+      'A cheerful balloon arch and sofa inside the hall, styled for birthdays and annaprashans.',
+  },
+  {
+    src: '/img/web/gallery/26.jpg',
+    title: 'Lawnside Seating',
+    description:
+      'Sofas along the lawn give guests a comfortable place to sit close to the celebration.',
   },
 ];

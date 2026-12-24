@@ -58,9 +58,9 @@ export default function DisclaimerContent() {
         of {siteConfig.title.toUpperCase()} or have been used with appropriate licenses from third-party sources.
       </p>
       <p>
-        <i className="bx bxs-square social-sm"></i> Ownership: Any original media created by{' '}
+        <i className="bi bi-dot"></i> Ownership: Any original media created by{' '}
         {siteConfig.title.toUpperCase()} remains the intellectual property of the company. <br />
-        <i className="bx bxs-square social-sm"></i> Third-Party Media: Media from third parties is used under applicable
+        <i className="bi bi-dot"></i> Third-Party Media: Media from third parties is used under applicable
         licensing agreements and may not be copied, reproduced, or redistributed without the copyright holder’s consent.{' '}
         <br />
       </p>

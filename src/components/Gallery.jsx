@@ -1,48 +1,51 @@
 import { Link } from 'react-router-dom';
+import Photo from './common/Photo';
 import SectionHeading from './common/SectionHeading';
+
+const TILES = [
+  { image: 21, alt: 'Floral mandap on the lawn', position: '50% 0%' },
+  { image: 24, alt: 'Photo corner with marigold strings and umbrellas', position: '50% 40%' },
+];
 
 export default function Gallery() {
   return (
-    <section id="gallery" className="bg-dark">
+    <section id="gallery" className="gallery">
       <div className="container">
         <SectionHeading title="Experience the Magic of Melabagan Banquets" />
-      </div>
-
-      <div className="container">
-        <div className="gallery-showcase-grid">
-          {/* Card 1: Photo Gallery */}
-          <div className="gallery-card">
-            <div className="gallery-card-bg" style={{ backgroundImage: "url('/img/web/gallery/5.jpg')" }}></div>
-            <Link to="/photogallery" className="gallery-card-link">
-              <div className="gallery-icon-wrapper">
-                <i className="bi bi-images"></i>
-              </div>
-              <div className="gallery-card-content">
-                <span className="gallery-card-tag">Visual Tour</span>
-                <h3 className="gallery-card-title">Photo Gallery</h3>
-                <span className="gallery-card-action">
-                  Explore Collection <i className="bi bi-arrow-right"></i>
-                </span>
-              </div>
+        <div className="gallery-mosaic">
+          <Link to="/photogallery" className="tile tile-photos">
+            <Photo
+              src="/img/web/gallery/4.jpg"
+              alt="Fairy lights and marigold drapes fanning out over the lawn"
+              sizes="(max-width: 760px) 100vw, 60vw"
+            />
+            <span className="tile-label">
+              <strong>Photo Gallery</strong>
+              <span>
+                Explore Collection <i className="bi bi-arrow-right"></i>
+              </span>
+            </span>
+          </Link>
+          {TILES.map(({ image, alt, position }) => (
+            <Link key={image} to="/photogallery" className="tile">
+              <Photo src={`/img/web/gallery/${image}.jpg`} alt={alt} position={position} sizes="(max-width: 760px) 50vw, 25vw" />
             </Link>
-          </div>
-
-          {/* Card 2: Video Gallery */}
-          <div className="gallery-card">
-            <div className="gallery-card-bg" style={{ backgroundImage: "url('/img/web/gallery/7.jpg')" }}></div>
-            <Link to="/videogallery" className="gallery-card-link">
-              <div className="gallery-icon-wrapper">
-                <i className="bi bi-play-btn-fill"></i>
-              </div>
-              <div className="gallery-card-content">
-                <span className="gallery-card-tag">Cinematic Tour</span>
-                <h3 className="gallery-card-title">Video Gallery</h3>
-                <span className="gallery-card-action">
-                  Play Showcase <i className="bi bi-arrow-right"></i>
-                </span>
-              </div>
-            </Link>
-          </div>
+          ))}
+          <Link to="/videogallery" className="tile tile-videos">
+            <Photo
+              src="/img/web/gallery/8.jpg"
+              alt="Lawn dining area under a lit canopy"
+              position="50% 20%"
+              sizes="(max-width: 760px) 100vw, 50vw"
+            />
+            <i className="bi bi-play-circle-fill tile-play"></i>
+            <span className="tile-label">
+              <strong>Video Gallery</strong>
+              <span>
+                Play Showcase <i className="bi bi-arrow-right"></i>
+              </span>
+            </span>
+          </Link>
         </div>
       </div>
     </section>

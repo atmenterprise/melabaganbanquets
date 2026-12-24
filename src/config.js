@@ -1,5 +1,6 @@
 /** Business details used across the site. Update them here only. */
 export const siteConfig = {
+  googleAnalyticsId: 'G-RKT11TWP71',
   title: 'Melabagan Banquets',
   email: 'enquiry@melabaganbanquets.com',
   phoneMain: '+91 90513 12223',

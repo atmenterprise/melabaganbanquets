@@ -71,7 +71,7 @@ export default function ChatBox() {
                 <i className="bi bi-stars"></i>
               </div>
               <div className="chatbox-name-container">
-                <h4>Mela</h4>
+                <strong>Mela</strong>
                 <div className="chatbox-status">
                   <span className="status-dot"></span>
                   <span>AI Event Planner</span>

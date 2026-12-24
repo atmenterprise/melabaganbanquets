@@ -1,0 +1,179 @@
+.reviews {
+  padding-block: var(--section-space);
+  background: var(--ivory);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 40px;
+  border-block: 1px solid var(--line);
+}
+
+.metrics > div {
+  padding: 26px clamp(12px, 2.4vw, 32px);
+  border-left: 1px solid var(--line);
+}
+
+.metrics > div:first-child {
+  padding-left: 0;
+  border: 0;
+}
+
+.metrics p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.metrics strong {
+  color: var(--ink);
+}
+
+.metrics .metric-value {
+  color: var(--sindoor);
+  font: 400 clamp(34px, 4.6vw, 58px) / 1.1 var(--font-heading);
+}
+
+.metric-value small {
+  font-size: 0.4em;
+}
+
+.review-carousel {
+  position: relative;
+  margin-bottom: 36px;
+}
+
+.review-carousel .swiper {
+  padding-bottom: 48px;
+}
+
+.review-carousel .swiper-slide {
+  height: auto;
+}
+
+.review-carousel .swiper-pagination {
+  --swiper-pagination-color: var(--sindoor);
+  --swiper-pagination-bullet-inactive-color: var(--maroon);
+  --swiper-pagination-bullet-inactive-opacity: 0.25;
+  --swiper-pagination-bottom: 0;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.review-author > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-author h3 {
+  font-size: 21px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--sindoor);
+  font-weight: 700;
+}
+
+.review-text {
+  flex: 1;
+  margin: 18px 0;
+}
+
+.review-full {
+  margin: 14px 0 24px;
+  font-size: 19px;
+}
+
+.review-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.review-footer .bi-patch-check-fill {
+  color: var(--leaf);
+}
+
+.review-footer .link-btn {
+  min-height: 44px;
+  color: var(--sindoor);
+  font-weight: 650;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: calc(50% - 24px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  translate: 0 -50%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--sindoor);
+  box-shadow: 0 4px 16px rgb(59 9 17 / 0.1);
+  font-size: 20px;
+}
+
+.carousel-btn:hover {
+  background: var(--sindoor);
+  color: #fff;
+}
+
+.carousel-btn.is-prev {
+  left: -34px;
+}
+
+.carousel-btn.is-next {
+  right: -34px;
+}
+
+@media (max-width: 760px) {
+  .metrics {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
+
+/* No room beside the cards: move the arrows next to the dots */
+@media (max-width: 1000px) {
+  .carousel-btn {
+    top: auto;
+    bottom: -14px;
+    translate: none;
+  }
+
+  .carousel-btn.is-prev {
+    left: 0;
+  }
+
+  .carousel-btn.is-next {
+    right: 0;
+  }
+}

@@ -1,0 +1,149 @@
+.logo {
+  --logo-line: #fff3da;
+  --logo-leaf: var(--marigold);
+  --logo-leaf-shade: var(--marigold-light);
+  --logo-text: #fff;
+  display: block;
+}
+
+.logo-mark {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: var(--logo-line);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo-twig {
+  stroke-width: 2.5;
+}
+
+.logo-twig circle {
+  fill: var(--logo-line);
+}
+
+.logo-leaf {
+  stroke-width: 2.5;
+  transform-box: view-box;
+}
+
+.logo-leaf-light {
+  fill: var(--logo-leaf);
+}
+
+.logo-leaf-dark {
+  fill: var(--logo-leaf-shade);
+}
+
+.logo-name {
+  fill: var(--logo-text);
+  stroke: none;
+  font-family: var(--font-logo);
+  font-size: 64px;
+}
+
+.logo-name.has-shimmer {
+  fill: url('#logo-shimmer');
+}
+
+/* Hidden until it is seen */
+.logo-mark.is-waiting {
+  visibility: hidden;
+}
+
+/* Branches grow, leaves open, then the name appears */
+.logo-mark.is-animated .logo-stem {
+  stroke-dasharray: 1;
+  animation: logo-grow 1.2s ease-out both;
+}
+
+.logo-mark.is-animated .logo-leaf {
+  animation: logo-open 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.logo-mark.is-animated .logo-twig {
+  animation: logo-fade 0.5s ease-out both;
+}
+
+.logo-mark.is-animated .logo-name {
+  animation: logo-fade 0.8s 1.2s ease-out both;
+}
+
+@keyframes logo-grow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-open {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes logo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* MB monogram: the ring draws itself, the leaves open, the letters are written */
+.monogram {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.monogram-letters {
+  fill: currentColor;
+  stroke-width: 6;
+}
+
+.monogram-leaves {
+  fill: currentColor;
+  stroke: none;
+}
+
+.monogram-leaves path {
+  transform-box: view-box;
+}
+
+.monogram.is-animated .monogram-ring {
+  stroke-dasharray: 1;
+  animation: logo-grow 0.9s ease-in-out both;
+}
+
+.monogram.is-animated .monogram-stem {
+  animation-delay: 0.35s;
+  animation-duration: 0.5s;
+}
+
+.monogram.is-animated .monogram-leaves path {
+  animation: logo-open 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.monogram.is-animated .monogram-letters path {
+  animation: monogram-write 0.65s 0.3s ease-in-out both;
+}
+
+.monogram.is-animated .monogram-letters path:last-child {
+  animation-delay: 0.7s;
+}
+
+@keyframes monogram-write {
+  from {
+    clip-path: inset(-10% 110% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}

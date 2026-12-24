@@ -1,0 +1,191 @@
+/* Photo tile with a label along the bottom */
+.tile {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--maroon);
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.tile:hover img {
+  transform: scale(1.04);
+}
+
+.tile-label {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 64px 22px 18px;
+  background: linear-gradient(transparent, rgb(40 4 10 / 0.86) 65%);
+}
+
+.tile-label strong {
+  font: 400 clamp(22px, 2.4vw, 32px) / 1.15 var(--font-heading);
+}
+
+.tile-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -60%;
+  font-size: 68px;
+  line-height: 1;
+}
+
+/* Home page */
+.gallery {
+  padding-block: var(--section-space);
+}
+
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, clamp(210px, 23vw, 310px));
+  gap: 14px;
+}
+
+.tile-photos {
+  grid-area: span 2 / span 2;
+}
+
+.tile-videos {
+  grid-column: span 2;
+}
+
+@media (max-width: 760px) {
+  .gallery-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 300px 160px 240px;
+  }
+
+  .tile-photos {
+    grid-area: span 1 / span 2;
+  }
+}
+
+/* Photo gallery page */
+.photo-gallery {
+  padding-block: clamp(36px, 5vw, 72px) var(--section-space);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.photo-grid .tile {
+  aspect-ratio: 4 / 3;
+}
+
+/* Two wide photos, so the 22 photos fill complete rows */
+.photo-grid .tile:is(:nth-child(1), :nth-child(6)) {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+
+.photo-grid .tile:is(:nth-child(1), :nth-child(6)) img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 1000px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-grid .tile:is(:nth-child(1), :nth-child(6)) {
+    aspect-ratio: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo-grid .tile:is(:nth-child(1), :nth-child(6)) {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.photo-grid .tile-label strong {
+  font-size: 22px;
+}
+
+/* Video gallery page */
+.video-gallery {
+  padding-block: clamp(36px, 5vw, 72px) var(--section-space);
+}
+
+.video-gallery h2,
+.video-gallery h3 {
+  margin-bottom: 18px;
+}
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--maroon);
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+/* Instagram feed */
+.instagram {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+.instagram-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-bottom: 32px;
+}
+
+.instagram-heading h2 {
+  font-size: clamp(28px, 3.4vw, 42px);
+}
+
+.instagram-heading p {
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 19px;
+}
+
+.instagram-heading p a {
+  color: var(--sindoor);
+  font-weight: 600;
+}

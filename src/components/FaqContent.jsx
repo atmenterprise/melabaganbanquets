@@ -4,7 +4,7 @@ import SectionLink from './common/SectionLink';
 export default function FaqContent({ closeModal }) {
   return (
     <div className="modal-inner-content">
-      <h3 className="lead highlight" style={{ marginTop: 0 }}>
+      <h3 className="lead highlight">
         General Information
       </h3>
 
@@ -51,7 +51,7 @@ export default function FaqContent({ closeModal }) {
       </p>
 
       <p className="strong disclaimer-subtitle">5. What is the booking process?</p>
-      <div style={{ marginBottom: '20px' }}>
+      <div className="faq-steps">
         We understand each customer will have its own priorities and requirements to get the event booked. In general,
         to book the venue, a sample process will be as follows:
         <br />
@@ -62,9 +62,8 @@ export default function FaqContent({ closeModal }) {
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-primary btn-sm"
-          style={{ display: 'inline-flex', verticalAlign: 'middle', marginLeft: '5px' }}
         >
-          <i className="bx bx-calendar social-sm"></i> Visit Us Today
+          <i className="bi bi-calendar-event"></i> Visit Us Today
         </a>
         <br />
         2. Call or visit us to enquire about the availability and book the venue.
@@ -145,7 +144,7 @@ export default function FaqContent({ closeModal }) {
         <div className="faq-icon-box">
           <img src="/img/icons/no-alcohol.png" alt="no-alcohol-icon" />
         </div>
-        <p style={{ margin: 0 }}>
+        <p>
           No. It is an <strong>ALCOHOL-FREE</strong> venue and is strictly prohibited within the venue premises.
         </p>
       </div>
@@ -155,7 +154,7 @@ export default function FaqContent({ closeModal }) {
         <div className="faq-icon-box">
           <img src="/img/icons/no-smoking.png" alt="no-smoking-icon" />
         </div>
-        <p style={{ margin: 0 }}>No. Smoking cigarettes and e-cigarettes is strictly not allowed.</p>
+        <p>No. Smoking cigarettes and e-cigarettes is strictly not allowed.</p>
       </div>
 
       <p className="strong disclaimer-subtitle">17. Is Wi-Fi available for guests?</p>
@@ -163,7 +162,7 @@ export default function FaqContent({ closeModal }) {
         <div className="faq-icon-box">
           <img src="/img/icons/wifi.png" alt="wifi-icon" />
         </div>
-        <p style={{ margin: 0 }}>
+        <p>
           Yes a complimentary WiFi is available to limited selected guests throughout the venue. Please note, the venue
           also has strong cellular network connection to ensure 4G/5G data network is easily available.
         </p>

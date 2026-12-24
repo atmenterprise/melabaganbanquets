@@ -1,0 +1,171 @@
+/* Alpona line art */
+.alpona-medallion,
+.alpona-line {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.alpona-medallion {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.alpona-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.alpona-medallion path,
+.alpona-medallion circle:not(.alpona-dot) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.alpona-medallion .alpona-dot {
+  opacity: 0;
+}
+
+.alpona-medallion.is-drawn path,
+.alpona-medallion.is-drawn circle:not(.alpona-dot) {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.6s ease-in-out;
+}
+
+.alpona-medallion.is-drawn .alpona-dot {
+  opacity: 1;
+  transition: opacity 0.6s 1.4s;
+}
+
+.alpona-medallion.is-drawn .alpona-ring:nth-child(2) * {
+  transition-delay: 0.4s;
+}
+
+.alpona-medallion.is-drawn .alpona-ring:nth-child(3) * {
+  transition-delay: 0.8s;
+}
+
+.alpona-medallion.is-drawn .alpona-ring:nth-child(4) * {
+  transition-delay: 1.2s;
+}
+
+/* Line under section headings: the drawing starts at the lotus */
+.alpona-line {
+  width: 190px;
+  margin-top: 14px;
+  color: var(--gold);
+}
+
+.alpona-line path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.alpona-line .alpona-dot {
+  opacity: 0;
+}
+
+.alpona-line.is-drawn path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.8s ease-out;
+}
+
+.alpona-line.is-drawn path:nth-of-type(2) {
+  transition-delay: 0.2s;
+}
+
+.alpona-line.is-drawn path:nth-of-type(3) {
+  transition-delay: 0.6s;
+}
+
+.alpona-line.is-drawn path:nth-of-type(4) {
+  transition-delay: 0.9s;
+}
+
+.alpona-line.is-drawn .alpona-dot {
+  opacity: 1;
+  transition: opacity 0.4s 1.6s;
+}
+
+/* Figures that count up. The real value keeps its place underneath. */
+.count-up {
+  position: relative;
+  display: inline-block;
+}
+
+.count-up.is-counting > :first-child {
+  opacity: 0;
+}
+
+.count-up-running {
+  position: absolute;
+  inset: 0 auto auto 0;
+  white-space: nowrap;
+}
+
+/* String of lights */
+.string-lights {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.string-lights > svg {
+  flex: none;
+  max-width: none;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(255 233 200 / 0.35);
+  stroke-width: 1.5;
+}
+
+.bulb {
+  fill: rgb(255 233 200 / 0.18);
+  stroke: none;
+}
+
+.bulb-lit {
+  stroke: none;
+  opacity: 0;
+}
+
+.is-lit .bulb-lit {
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+
+.bulb-glow {
+  fill: rgb(255 190 80 / 0.2);
+}
+
+.bulb-core {
+  fill: #ffdf9e;
+}
+
+.bulb-twinkle {
+  animation: twinkle 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+/* Repeating animations rest while off screen or paused by the visitor */
+.is-offscreen .loop,
+.is-offscreen.loop,
+.is-motion-paused .loop {
+  animation-play-state: paused;
+}

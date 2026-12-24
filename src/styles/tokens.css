@@ -1,0 +1,38 @@
+:root {
+  /* Colours */
+  --sindoor: #a8141d;
+  --sindoor-dark: #860d17;
+  --shola: #fff;
+  --ivory: #fbf7f0;
+  --marigold: #f0a01c;
+  --marigold-light: #ffd98a;
+  --gold: #c9a25a; /* Lines and ornaments only, too light for text */
+  --leaf: #2c6a3f;
+  --maroon: #3b0911;
+  --ink: #2f1216;
+  --ink-soft: #6b5052;
+  --line: #ece3d6;
+
+  /* Type. Later families cover Hindi and Bengali translations. */
+  --font-heading: 'Marcellus', 'Tiro Devanagari Hindi', 'Tiro Bangla', Georgia, serif;
+  --font-body: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Bangla Variable', system-ui, sans-serif;
+  --font-logo: 'Rozha One', Georgia, serif;
+
+  /* Layout */
+  --page-width: 1360px;
+  --navbar-top-height: 88px;
+  --navbar-height: 68px; /* Once scrolled */
+  --action-bar-height: 0px;
+  --section-space: clamp(68px, 9vw, 128px);
+  --radius: 16px;
+  --radius-small: 10px;
+  --shadow: 0 18px 50px rgb(59 9 17 / 0.12);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --navbar-top-height: 72px;
+    --navbar-height: 60px;
+    --action-bar-height: 56px;
+  }
+}

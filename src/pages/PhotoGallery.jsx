@@ -1,55 +1,39 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+import Photo from '../components/common/Photo';
 import GalleryInstagram from '../components/GalleryInstagram';
 import SubpageHeader from '../components/SubpageHeader';
 import { galleryImages } from '../data/galleryImages';
 
-export default function PhotoGallery() {
-  const [popupImage, setPopupImage] = useState(null);
+const GalleryLightbox = lazy(() => import('../components/GalleryLightbox'));
 
-  const closePopup = () => setPopupImage(null);
+export default function PhotoGallery() {
+  const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section className="bg-light-gallery no-padding" id="photogallery">
-      <SubpageHeader title="Photo Gallery" />
-
-      <div className="container photo-gallery-container" style={{ padding: '50px 15px' }}>
-        <div className="photo-gallery-grid">
-          {galleryImages.map((img) => (
-            <div className="image-card" key={img.src} onClick={() => setPopupImage(img)}>
-              <img src={img.src} alt={`${img.title} - Melabagan Banquets`} loading="lazy" />
-              <div className="image-card-overlay">
-                <h4 className="image-card-title">{img.title}</h4>
-              </div>
-            </div>
+    <>
+      <SubpageHeader title="Photo Gallery" subtitle="Our hall, our lawn, and the celebrations they become" />
+      <section id="photogallery" className="photo-gallery">
+        <div className="container photo-grid">
+          {galleryImages.map((image, index) => (
+            <button type="button" className="tile" key={image.src} onClick={() => setOpenIndex(index)}>
+              <Photo
+                src={image.src}
+                alt={`${image.title} - Melabagan Banquets`}
+                sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+              />
+              <span className="tile-label">
+                <strong>{image.title}</strong>
+              </span>
+            </button>
           ))}
         </div>
-
-        {/* React Image Popup Modal */}
-        {popupImage && (
-          <div className="photo-gallery-container">
-            <div className="popup-image-wrapper" onClick={closePopup}>
-              <button type="button" className="popup-close-btn" onClick={closePopup} aria-label="Close lightbox">
-                <i className="bi bi-x-lg"></i>
-              </button>
-
-              <div className="popup-card-container" onClick={(e) => e.stopPropagation()}>
-                <div className="popup-image-content">
-                  <img src={popupImage.src} alt={popupImage.title} />
-                </div>
-
-                <div className="popup-info-panel">
-                  <span className="popup-info-category">Gallery Showcase</span>
-                  <h2 className="popup-info-title">{popupImage.title}</h2>
-                  <div className="popup-info-divider"></div>
-                  <p className="popup-info-description">{popupImage.description}</p>
-                </div>
-              </div>
-            </div>
-          </div>
+        {openIndex !== null && (
+          <Suspense fallback={null}>
+            <GalleryLightbox index={openIndex} onClose={() => setOpenIndex(null)} />
+          </Suspense>
         )}
-      </div>
-
+      </section>
       <GalleryInstagram />
-    </section>
+    </>
   );
 }
