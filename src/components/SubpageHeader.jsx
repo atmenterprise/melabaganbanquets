@@ -1,11 +1,10 @@
-export default function SubpageHeader({ title }) {
+export default function SubpageHeader({ title, subtitle }) {
   return (
-    <div className="subpage-header-banner">
-      <div className="subpage-header-overlay">
-        <div className="subpage-header-content text-center">
-          <h1 className="subpage-header-title">{title}</h1>
-        </div>
+    <header className="subpage-header">
+      <div className="container">
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
       </div>
-    </div>
+    </header>
   );
 }

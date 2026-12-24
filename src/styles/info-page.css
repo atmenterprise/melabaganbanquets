@@ -1,0 +1,126 @@
+/* FAQ, privacy policy and disclaimer pages */
+.info-page {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 760px);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: start;
+  padding-block: clamp(28px, 4vw, 52px) var(--section-space);
+}
+
+.info-contents {
+  position: sticky;
+  top: calc(var(--navbar-height) + 28px);
+}
+
+.info-contents h2 {
+  margin-bottom: 10px;
+  font-size: 21px;
+}
+
+.info-contents ul {
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--line);
+  list-style: none;
+}
+
+.info-contents a {
+  display: block;
+  padding: 6px 0 6px 18px;
+  color: var(--ink-soft);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.info-contents a:hover {
+  color: var(--sindoor);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.info-text section {
+  scroll-margin-top: 28px;
+}
+
+.info-text section + section {
+  margin-top: clamp(34px, 4vw, 48px);
+}
+
+.info-text h2 {
+  margin-bottom: 14px;
+  color: var(--sindoor);
+  font-size: clamp(25px, 2.6vw, 32px);
+}
+
+.info-text :is(ul, ol) {
+  margin: 0 0 1em;
+  padding-left: 22px;
+}
+
+.info-text li {
+  margin-bottom: 6px;
+}
+
+.info-text li::marker {
+  color: var(--sindoor);
+}
+
+.info-text :is(a:not(.btn), .link-btn) {
+  color: var(--sindoor);
+  overflow-wrap: anywhere;
+}
+
+/* Questions */
+.faq-item {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  color: var(--sindoor);
+}
+
+.faq-item h3 {
+  font: 650 18px/1.4 var(--font-body);
+}
+
+.faq-item summary .bi {
+  flex: none;
+  color: var(--sindoor);
+  transition: rotate 0.2s;
+}
+
+.faq-item[open] summary .bi {
+  rotate: 180deg;
+}
+
+.faq-answer {
+  padding: 0 40px 8px 0;
+}
+
+@media (max-width: 900px) {
+  .info-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .info-contents {
+    display: none;
+  }
+}

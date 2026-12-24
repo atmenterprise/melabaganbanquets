@@ -4,6 +4,10 @@ https://www.appsthatmatter.uk
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
+The letters in the MB logo (src/components/Monogram.jsx) and the browser icons
+(public/img/favicon.png and apple-touch-icon.png) are adapted from the Pinyon Script typeface, used under the SIL Open Font License 1.1:
+https://github.com/SorkinType/Pinyon
+
 Earlier versions of this project were released by ATM Enterprise under the
 MIT License. The original notice is kept below, as that license requires.
 

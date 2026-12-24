@@ -1,32 +1,50 @@
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../config';
 import { useUi } from '../context/uiContext';
+import { events } from '../data/events';
+import { scrollToElement } from '../utils/scroll';
+import { AlponaMedallion } from './common/Alpona';
 import SectionLink from './common/SectionLink';
+import SocialLinks from './common/SocialLinks';
+import StringLights from './common/StringLights';
+import Logo from './Logo';
 
 export default function Footer() {
-  const { openModal } = useUi();
+  const { openModal, setContactTab, setEventType } = useUi();
+
+  const planEvent = (title) => {
+    setEventType(title);
+    setContactTab('form');
+  };
 
   return (
-    <footer className="footer-premium">
+    <footer className="footer">
+      <StringLights />
+      <AlponaMedallion className="footer-alpona" />
       <div className="container">
-        <div className="footer-top-grid">
-          {/* Column 1: Brand Info */}
-          <div className="footer-col brand-col">
-            <h3 className="footer-brand-title">{siteConfig.title.toUpperCase()}</h3>
-            <p className="footer-tagline">Where luxury meets celebration</p>
-            <p className="footer-address">
-              426/1 & 426/2 Dum Dum Road,
-              <br />
-              Melabagan Estate, Bagjolla,
-              <br />
-              Dum Dum, Kolkata - 700 074
-            </p>
+        <div className="footer-invite">
+          <Logo />
+          <div>
+            <h2>Let's plan your celebration</h2>
+            <p>Where luxury meets celebration</p>
+            <div className="btn-row">
+              <SectionLink hash="#contact" className="btn btn-gold">
+                <i className="bi bi-calendar3-event"></i> <span>Plan Your Event</span>
+              </SectionLink>
+              <a href={`tel:${siteConfig.phoneMain}`} className="btn btn-outline">
+                <i className="bi bi-telephone"></i> <span>Call</span>
+              </a>
+              <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                <i className="bi bi-whatsapp"></i> <span>WhatsApp</span>
+              </a>
+            </div>
           </div>
+        </div>
 
-          {/* Column 2: Navigation Links */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Navigation</h4>
-            <ul className="footer-links">
+        <div className="footer-grid">
+          <div>
+            <h3>Explore</h3>
+            <ul>
               <li>
                 <SectionLink hash="#page-top" to="/">
                   Home
@@ -36,13 +54,16 @@ export default function Footer() {
                 <SectionLink hash="#about">About Us</SectionLink>
               </li>
               <li>
+                <SectionLink hash="#features">Features</SectionLink>
+              </li>
+              <li>
                 <Link to="/photogallery">Photo Gallery</Link>
               </li>
               <li>
                 <Link to="/videogallery">Video Gallery</Link>
               </li>
               <li>
-                <SectionLink hash="#features">Features</SectionLink>
+                <SectionLink hash="#testimonial">Reviews</SectionLink>
               </li>
               <li>
                 <SectionLink hash="#findus">Location</SectionLink>
@@ -53,47 +74,38 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Legal & Support */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Info & Policies</h4>
-            <ul className="footer-links">
+          <div>
+            <h3>Events</h3>
+            <ul>
               <li>
-                <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openModal('disclaimer');
-                  }}
-                >
-                  Disclaimer
-                </a>
+                <SectionLink hash="#events">All Events</SectionLink>
+              </li>
+              {events.map(({ id, title }) => (
+                <li key={id}>
+                  <SectionLink hash="#contact" onNavigate={() => planEvent(title)}>
+                    {title}
+                  </SectionLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3>Info & Policies</h3>
+            <ul>
+              <li>
+                <Link to="/disclaimer">Disclaimer</Link>
               </li>
               <li>
-                <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openModal('privacy');
-                  }}
-                >
-                  Privacy Policy
-                </a>
+                <Link to="/privacy">Privacy Policy</Link>
               </li>
               <li>
-                <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openModal('faq');
-                  }}
-                >
-                  FAQs
-                </a>
+                <Link to="/faqs">FAQs</Link>
               </li>
               <li>
-                <a href="#" id="open_preferences_center">
+                <button type="button" className="link-btn" onClick={() => openModal('cookies')}>
                   Cookie Preferences
-                </a>
+                </button>
               </li>
               <li>
                 <SectionLink hash="#contact">Submit Feedback</SectionLink>
@@ -104,79 +116,53 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Contact Details */}
-          <div className="footer-col contact-col">
-            <h4 className="footer-col-title">Get In Touch</h4>
+          <div className="footer-contact">
+            <h3>Get In Touch</h3>
             <p className="footer-contact-item">
-              <i className="bi bi-telephone-fill"></i>
+              <i className="bi bi-geo-alt"></i>
+              <span>
+                426/1 & 426/2 Dum Dum Road,
+                <br />
+                Melabagan Estate, Bagjolla,
+                <br />
+                Dum Dum, Kolkata - 700 074
+              </span>
+            </p>
+            <p className="footer-contact-item">
+              <i className="bi bi-telephone"></i>
               <a href={`tel:${siteConfig.phoneMain}`}>{siteConfig.phoneMain}</a>
             </p>
             <p className="footer-contact-item">
-              <i className="bi bi-telephone-fill"></i>
+              <i className="bi bi-telephone"></i>
               <a href={`tel:${siteConfig.phoneAlt}`}>{siteConfig.phoneAlt}</a>
             </p>
             <p className="footer-contact-item">
-              <i className="bi bi-envelope-fill"></i>
+              <i className="bi bi-envelope"></i>
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
             </p>
             <p className="footer-contact-item">
-              <i className="bi bi-calendar-check-fill"></i>
+              <i className="bi bi-calendar-check"></i>
               <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer">
                 Book Site Tour
               </a>
             </p>
-
-            <div className="footer-social-icons">
-              <a
-                href={siteConfig.facebookUrl}
-                className="social-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-              >
-                <i className="bi bi-facebook"></i>
-              </a>
-              <a
-                href={siteConfig.instagramUrl}
-                className="social-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <i className="bi bi-instagram"></i>
-              </a>
-              <a
-                href={siteConfig.whatsappUrl}
-                className="social-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Whatsapp"
-              >
-                <i className="bi bi-whatsapp"></i>
-              </a>
-              <a
-                href={siteConfig.mapsUrl}
-                className="social-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Google Maps Location"
-              >
-                <i className="bi bi-geo-alt-fill"></i>
-              </a>
-            </div>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <div className="footer-copyright">
-            &copy; {new Date().getFullYear()} {siteConfig.title.toUpperCase()}. ALL RIGHTS RESERVED.
+          <SocialLinks names={['facebook', 'instagram', 'whatsapp', 'maps']} />
+          <div>
+            &copy; {new Date().getFullYear()} {siteConfig.title}. All rights reserved.
           </div>
-          <div className="footer-developer">
-            DESIGNED BY{' '}
+          <div>
+            Designed by{' '}
             <a href={siteConfig.developerUrl} target="_blank" rel="noopener noreferrer">
-              {siteConfig.developerName.toUpperCase()}
+              {siteConfig.developerName}
             </a>
           </div>
+          <button type="button" className="footer-top" onClick={() => scrollToElement('#page-top')}>
+            <span>Back to top</span> <i className="bi bi-arrow-up"></i>
+          </button>
         </div>
       </div>
     </footer>

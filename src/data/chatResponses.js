@@ -13,6 +13,7 @@ export const QUICK_ACTIONS = [
 /**
  * Built-in replies, checked in order: the first rule with a keyword contained in
  * the question wins. `action` optionally runs a page action after `delay` ms.
+ * `link` optionally adds a link to another page below the reply.
  */
 const RULES = [
   {
@@ -84,8 +85,8 @@ const RULES = [
 
 const FALLBACK = {
   reply:
-    'I am only able to answer questions regarding Melabagan Banquets. To assist you, I am opening our Frequently Asked Questions (FAQs) modal. You may also scroll down to our Contact section to send an enquiry or book a site tour.',
-  action: { type: 'faq', delay: 1500 },
+    'I am only able to answer questions regarding Melabagan Banquets. Our Frequently Asked Questions page may have your answer. You may also use our Contact section to send an enquiry or book a site tour.',
+  link: { to: '/faqs', label: 'Read the FAQs' },
 };
 
 export function getChatResponse(query) {

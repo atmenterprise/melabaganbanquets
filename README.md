@@ -11,13 +11,14 @@ The website of [Melabagan Banquets](https://www.melabaganbanquets.com), a weddin
 
 ## Features
 
-- **Home page** with venue introduction, features, guest reviews, location map and contact section
-- **Photo gallery** with a lightbox, and a **video gallery** with Vimeo players
+- **Home page** with events, venue introduction, features, guest reviews, location map, contact section and Instagram feed
+- **Animated logo** with a full-screen opening once per visit, a small logo wreath in the navigation bar whose gold leaves turn red as the page is scrolled, and animated alpona artwork, event drawings and string lights, drawn as SVG
+- **Photo gallery** grouped and filtered by event, with a full-screen viewer, and a **video gallery** with filters and Vimeo players
 - **Enquiry form** (Formspree) and **site tour booking** (Calendly)
 - **Mela, the chat assistant**, with built-in answers to common questions
 - **English, Hindi and Bengali** through Google Translate
 - **Instagram feed** through Tagembed
-- FAQ, privacy policy and disclaimer pop-ups
+- **FAQ, privacy policy and disclaimer** pages
 
 ## Tech stack
 
@@ -25,9 +26,12 @@ The website of [Melabagan Banquets](https://www.melabaganbanquets.com), a weddin
 | --- | --- |
 | UI | React 19, React Router 7 |
 | Build | Vite 8 |
+| Animation | Motion 15 and CSS |
 | Reviews carousel | Swiper 14 |
-| Styling | Plain CSS on top of Bootstrap 3.4.1 (CSS only) |
-| Icons | Bootstrap Icons, Boxicons (CDN) |
+| Photo viewer | Yet Another React Lightbox 3 |
+| Styling | Plain CSS with shared variables |
+| Fonts | Marcellus, Tiro and Anek, with Rozha One for the logo, self-hosted through Fontsource |
+| Icons | Bootstrap Icons |
 | Code quality | ESLint 10 |
 
 ## Getting started
@@ -45,26 +49,27 @@ npm run dev
 | `npm run build` | Create the production build in `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Check the code with ESLint |
+| `npm run images` | Create the WebP copies of the photos, with their colour settings |
 
 ## Project structure
 
 ```text
 public/              Files served as they are
   CNAME              Custom domain for GitHub Pages
-  css/               Bootstrap 3 stylesheet
-  img/               Logos and icons
-  img/web/           Web-sized photos used by the site
+  img/               Logos
+  img/web/           Photos (JPG originals and their WebP copies)
+scripts/             Image optimisation and photo colours
+docs/design/         Design plans
 src/
-  components/        Page sections (Navbar, Header, Contact, ChatBox, ...)
-  components/common/ Reusable building blocks (Modal, SectionHeading, SectionLink, ...)
-  context/           Shared UI state (open pop-up, active contact tab)
-  data/              Content: features, gallery, reviews, chat replies
+  components/        Page sections (Navbar, Header, HeroCollage, Logo, Events, ...)
+  components/common/ Reusable building blocks (Modal, Photo, Alpona, SectionLink, ...)
+  context/           Shared UI state (open pop-up, contact tab, selected event)
+  data/              Content: events, features, gallery, reviews, chat replies
   hooks/             Reusable React hooks
-  pages/             Home, PhotoGallery, VideoGallery
-  styles/            Stylesheets, loaded in order by index.css
+  pages/             Home, PhotoGallery, VideoGallery, Faqs, Privacy, Disclaimer
+  styles/            tokens.css (colours, fonts), base.css and one file per section
   utils/             Small helpers
   config.js          Contact details and external links
-archive/             Original Jekyll site, kept for reference only
 ```
 
 ## Updating content
@@ -73,10 +78,14 @@ archive/             Original Jekyll site, kept for reference only
 | --- | --- |
 | Phone numbers, email, social and booking links | `src/config.js` |
 | Guest reviews | `src/data/reviews.js` |
+| First page photos | `src/data/heroPhotos.js` (each tile changes between its photos) |
+| Facts and features under them | `src/data/facts.js` |
+| Events on the home page and in the enquiry form | `src/data/events.js` |
 | Venue features | `src/data/features.js` |
 | Photo gallery | `src/data/galleryImages.js` |
+| Video gallery | `src/data/videos.js` |
 | Chat assistant replies | `src/data/chatResponses.js` |
-| FAQ, privacy policy, disclaimer | `src/components/*Content.jsx` |
+| FAQ, privacy policy, disclaimer | `src/pages/Faqs.jsx`, `Privacy.jsx` and `Disclaimer.jsx` (update the date on the last two) |
 
 The street address appears in `FindUs.jsx`, `Footer.jsx` and `src/data/chatResponses.js`.
 
@@ -85,10 +94,34 @@ The street address appears in `FindUs.jsx`, `Footer.jsx` and `src/data/chatRespo
 Resize photos before adding them, so the page stays fast. On macOS:
 
 ```bash
-sips -Z 2000 -s format jpeg -s formatOptions 80 photo.jpg --out public/img/web/gallery/17.jpg
+sips -Z 2000 -s format jpeg -s formatOptions 80 photo.jpg --out public/img/web/gallery/27.jpg
 ```
 
-Then add an entry to `src/data/galleryImages.js`.
+Run `npm run images` to create the WebP copies, then add an entry to `src/data/galleryImages.js` with the events it suits.
+
+### Changing a first page tile photo
+
+The tiles use their own copies, cropped around the subject, straightened and colour corrected. Add the photo's settings to `scripts/tile-photos.mjs`, run `npm run images`, then list it in `src/data/heroPhotos.js` as `/img/web/tiles/<number>.jpg`.
+
+### Photo colours and crops
+
+`npm run images` also gives the WebP copies one warm, consistent look. The settings for each photo are in `scripts/photo-grades.mjs`; the original JPGs are never changed. To straighten a tilted photo, set `turn` there. To crop out a watermark or date stamp everywhere, set `crop`; to do it in one place only, use the `position` and `zoom` props of `Photo.jsx`.
+
+### Seeing the logo opening again
+
+It plays once per visit, on the home page. Open the site in a new tab, or delete `melabagan-intro-played` from session storage.
+
+### Leads in Google Analytics
+
+`src/utils/analytics.js` sends an event for each lead, unless the visitor has declined analytics cookies:
+
+| Event | When |
+| --- | --- |
+| `generate_lead` | The enquiry form is sent |
+| `visit_booked` | A visit is booked in the calendar on the page |
+| `call_click`, `whatsapp_click`, `email_click`, `booking_click` | A contact link is clicked |
+
+To count them as conversions, mark them as key events in the Google Analytics property.
 
 ### Adding a page
 

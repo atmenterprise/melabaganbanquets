@@ -9,15 +9,12 @@ export default function VimeoEmbed({ videoId, title, params = {} }) {
   });
 
   return (
-    <div className="video-iframe-wrapper">
-      <div style={{ padding: '56.25% 0 0 0', position: 'relative' }}>
-        <iframe
-          src={`https://player.vimeo.com/video/${videoId}?${query}`}
-          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
-          title={title}
-          style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-        ></iframe>
-      </div>
+    <div className="video-frame">
+      <iframe
+        src={`https://player.vimeo.com/video/${videoId}?${query}`}
+        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+        title={title}
+      ></iframe>
     </div>
   );
 }

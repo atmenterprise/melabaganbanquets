@@ -1,0 +1,145 @@
+.events {
+  padding-block: var(--section-space);
+  background: var(--ivory);
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 1px 0 var(--line);
+  transition: box-shadow 0.3s;
+}
+
+.event:hover {
+  box-shadow: var(--shadow);
+}
+
+.event-photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.event-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.event:hover .event-photo img {
+  transform: scale(1.04);
+}
+
+.event-text {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 24px 18px;
+}
+
+/* Line drawing in a circle, half over the photo */
+.event-art {
+  position: absolute;
+  top: -40px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.event-art svg {
+  width: 48px;
+  overflow: visible;
+  fill: none;
+  stroke: #ad8138;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.event:hover .event-art svg {
+  rotate: -9deg;
+}
+
+.event-art path[pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.event-art.is-drawn path[pathLength] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.3s ease-in-out;
+}
+
+.event-art-extra {
+  stroke: none;
+  opacity: 0;
+}
+
+.event-art.is-drawn .event-art-extra {
+  opacity: 1;
+  transition: opacity 0.5s 1.2s;
+}
+
+.event-art-flame {
+  fill: var(--marigold);
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+.event-art-beam {
+  fill: rgb(240 160 28 / 0.3);
+  animation: twinkle 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1, 1) rotate(-3deg);
+  }
+  50% {
+    transform: scale(0.88, 1.12) rotate(2deg);
+  }
+  to {
+    transform: scale(1.06, 0.92) rotate(4deg);
+  }
+}
+
+.event p {
+  margin: 10px 0 14px;
+  color: var(--ink-soft);
+}
+
+.event .btn {
+  margin-top: auto;
+}
+
+@media (max-width: 1120px) {
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .event-photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 600px) {
+  .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

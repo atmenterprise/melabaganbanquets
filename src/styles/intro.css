@@ -1,0 +1,81 @@
+/* Logo opening, once per visit. Timings follow LogoIntro.jsx. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+}
+
+.intro-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle, var(--sindoor), var(--sindoor-dark) 90%);
+}
+
+.intro-alpona {
+  top: 50%;
+  left: 50%;
+  width: max(110vmin, 760px);
+  translate: -50% -50%;
+  color: var(--gold);
+  stroke-width: 1;
+  opacity: 0.28;
+}
+
+.intro-logo {
+  --width: min(74vw, 62svh, 520px);
+  position: absolute;
+  top: calc(50% - var(--width) * 0.533);
+  left: calc(50% - var(--width) / 2);
+  width: var(--width);
+}
+
+/* Calmer than the logo elsewhere: no bounce, and the name rests before the page shows */
+.intro .logo-mark.is-animated .logo-leaf {
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.intro .logo-mark.is-animated .logo-name {
+  animation-delay: 0.6s;
+}
+
+.intro-petal {
+  position: absolute;
+  top: -50px;
+  width: var(--size);
+  fill: var(--marigold);
+  opacity: 0.55;
+  animation: intro-fall linear both;
+}
+
+.intro-petal:nth-child(3n) {
+  fill: var(--marigold-light);
+}
+
+@keyframes intro-fall {
+  to {
+    transform: translate(var(--drift), 112vh) rotate(var(--turn));
+  }
+}
+
+/* The logo leaves while the red is still solid, so its white name never meets the white page */
+.intro.is-opening,
+.intro.is-skipped {
+  pointer-events: none;
+}
+
+.intro.is-opening .intro-logo {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.intro.is-opening .intro-cover {
+  opacity: 0;
+  transition: opacity 1.3s 0.3s ease-in-out;
+}
+
+.intro.is-skipped {
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}

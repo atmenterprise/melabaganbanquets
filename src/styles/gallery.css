@@ -1,0 +1,341 @@
+/* Photo tile with a label along the bottom */
+.tile {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--maroon);
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.tile:hover img {
+  transform: scale(1.04);
+}
+
+.tile-label {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 64px 22px 18px;
+  background: linear-gradient(transparent, rgb(40 4 10 / 0.86) 65%);
+}
+
+.tile-label strong {
+  font: 400 clamp(22px, 2.4vw, 32px) / 1.15 var(--font-heading);
+}
+
+/* Home page */
+.gallery {
+  padding-block: var(--section-space);
+}
+
+.gallery-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px clamp(20px, 3vw, 40px);
+}
+
+/* The title is below the picture, where it is easy to read */
+.gallery-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  column-gap: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.gallery-card .tile {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 20px;
+}
+
+.gallery-card h3 {
+  font: 400 clamp(26px, 2.6vw, 36px) / 1.15 var(--font-heading);
+}
+
+.gallery-card p {
+  grid-column: 1;
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+
+.gallery-card .btn {
+  grid-area: 2 / 2 / span 2;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-card:hover .btn {
+  border-color: var(--sindoor);
+  background: var(--sindoor);
+  color: #fff;
+}
+
+.gallery-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gallery-play .bi {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 7vw, 92px);
+  aspect-ratio: 1;
+  padding-left: 0.1em; /* The triangle looks centred */
+  border-radius: 50%;
+  background: #fff;
+  color: var(--sindoor);
+  font-size: clamp(36px, 4vw, 52px);
+  box-shadow: var(--shadow);
+  transition: scale 0.3s ease;
+}
+
+.gallery-card:hover .gallery-play .bi {
+  scale: 1.08;
+}
+
+@media (max-width: 1000px) {
+  .gallery-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery-card .btn {
+    grid-area: auto;
+    justify-self: start;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gallery-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Photo and video gallery pages */
+.photo-gallery,
+.video-gallery {
+  padding-block: clamp(14px, 2vw, 28px) var(--section-space);
+}
+
+.gallery-filters {
+  position: sticky;
+  top: var(--navbar-height);
+  z-index: 10;
+  background: var(--shola);
+}
+
+.gallery-filters ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 0;
+  list-style: none;
+}
+
+.gallery-filters button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 23px;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.gallery-filters button:hover {
+  border-color: var(--sindoor);
+  color: var(--sindoor);
+}
+
+.gallery-filters button[aria-pressed='true'] {
+  border-color: var(--sindoor);
+  background: var(--sindoor);
+  color: #fff;
+}
+
+.filter-count {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.gallery-group {
+  padding-top: clamp(22px, 3vw, 36px);
+  animation: gallery-group-in 0.5s ease-out;
+}
+
+.gallery-group + .gallery-group {
+  padding-top: clamp(44px, 6vw, 80px);
+}
+
+.gallery-group h2 {
+  margin-bottom: 20px;
+  font-size: clamp(27px, 3vw, 38px);
+}
+
+@keyframes gallery-group-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.photo-grid .tile {
+  aspect-ratio: 4 / 3;
+}
+
+/* For photos with lettering up to the edges; the label covers the space left at the bottom */
+.photo-grid .tile .is-whole {
+  object-fit: contain;
+  object-position: 50% 0;
+}
+
+/* Wide photos fill the rows of a group, see getWideClass in PhotoGallery.jsx */
+@media (min-width: 1001px) {
+  .photo-grid .is-wide {
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+
+  .photo-grid .is-wide img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-grid .is-wide-tablet {
+    grid-column: span 2;
+    aspect-ratio: 2;
+  }
+}
+
+@media (max-width: 1000px) {
+  /* One row to swipe, up to the edges of the screen */
+  .gallery-filters ul {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * clamp(18px, 4vw, 40px));
+    padding-inline: clamp(18px, 4vw, 40px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo-grid .is-wide-tablet {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.photo-grid .tile-label strong {
+  font-size: 22px;
+}
+
+/* Video gallery page */
+.video-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--maroon);
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 32px;
+}
+
+.video-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.video-caption > span {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+/* Instagram feed */
+.instagram {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+.instagram-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-bottom: 32px;
+}
+
+.instagram-heading h2 {
+  font-size: clamp(28px, 3.4vw, 42px);
+}
+
+.instagram-heading p {
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 19px;
+}
+
+.instagram-heading p a {
+  color: var(--sindoor);
+  font-weight: 600;
+}

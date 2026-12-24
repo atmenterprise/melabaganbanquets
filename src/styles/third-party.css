@@ -1,0 +1,33 @@
+/*
+ * Overrides for embedded widgets. They set inline styles, so !important is needed here.
+ */
+
+/* Google Translate: hide its banner and tooltips, and undo the page offset it adds */
+body {
+  top: 0 !important;
+}
+
+.skiptranslate,
+.goog-te-banner-frame,
+.goog-tooltip {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Lightbox */
+.yarl__root {
+  --yarl__color_backdrop: rgb(40 4 10 / 0.94);
+  --yarl__slide_title_font_size: 24px;
+  --yarl__slide_description_color: #fff;
+  font-family: var(--font-body);
+}
+
+.yarl__slide_title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}

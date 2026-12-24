@@ -1,4 +1,5 @@
 import Header from '../components/Header';
+import Events from '../components/Events';
 import About from '../components/About';
 import Gallery from '../components/Gallery';
 import GalleryInstagram from '../components/GalleryInstagram';
@@ -11,13 +12,15 @@ export default function Home() {
   return (
     <>
       <Header />
+      <Events />
       <About />
-      <Gallery />
-      <GalleryInstagram />
       <Features />
+      <Gallery />
       <Testimonial />
       <FindUs />
       <Contact />
+      {/* Kept last: the feed loads late and would push the sections below it down */}
+      <GalleryInstagram />
     </>
   );
 }

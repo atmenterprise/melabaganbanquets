@@ -1,13 +1,9 @@
 import { useUi } from '../context/uiContext';
 import Modal from './common/Modal';
-import DisclaimerContent from './DisclaimerContent';
-import FaqContent from './FaqContent';
-import PrivacyContent from './PrivacyContent';
+import CookieContent from './CookieContent';
 
 const MODALS = {
-  disclaimer: { title: 'Disclaimer', Content: DisclaimerContent },
-  privacy: { title: 'Privacy & Data Protection Policy', Content: PrivacyContent },
-  faq: { title: 'Frequently Asked Questions (FAQs)', Content: FaqContent },
+  cookies: { title: 'Cookie Preferences', Content: CookieContent, size: 'small' },
 };
 
 export default function InfoModal() {
@@ -16,10 +12,10 @@ export default function InfoModal() {
 
   if (!modal) return null;
 
-  const { title, Content } = modal;
+  const { title, Content, size } = modal;
 
   return (
-    <Modal title={title} onClose={closeModal}>
+    <Modal title={title} onClose={closeModal} size={size}>
       <Content closeModal={closeModal} />
     </Modal>
   );

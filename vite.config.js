@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Client-side routes that need their own HTML file. Keep in sync with src/App.jsx.
-const ROUTES = ['photogallery', 'videogallery'];
+const ROUTES = ['photogallery', 'videogallery', 'faqs', 'privacy', 'disclaimer'];
 
 /**
  * GitHub Pages only serves files that exist, so client-side routes would return

@@ -1,15 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { siteConfig } from '../config';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useCurrentSection } from '../hooks/useCurrentSection';
+import { useEscapeKey } from '../hooks/useEscapeKey';
+import { isIntroPending, markIntroSeen } from '../utils/intro';
 import SectionLink from './common/SectionLink';
+import LogoIntro from './LogoIntro';
+import WreathMark from './WreathMark';
 
 const LANGUAGES = [
   { code: 'en', label: 'English', menuLabel: 'English' },
   { code: 'hi', label: 'हिंदी', menuLabel: 'हिंदी (Hindi)' },
   { code: 'bn', label: 'বাংলা', menuLabel: 'বাংলা (Bengali)' },
 ];
-
-const AFFIX_SCROLL_OFFSET = 50;
 
 /** Read the language Google Translate stored in its cookie, e.g. "/en/hi". */
 function getTranslateLanguage() {
@@ -27,39 +31,47 @@ function applyTranslateLanguage(code) {
   }
 }
 
-function NavDropdown({ label, isOpen, onToggle, className = '', toggleClassName = '', menuClassName = '', children }) {
+const SLIM_FROM = 24; // Scroll distance at which the bar gets slimmer
+
+function NavDropdown({ label, isOpen, onToggle, isCurrent = false, className = '', children }) {
   return (
-    <li className={`dropdown ${className} ${isOpen ? 'open' : ''}`}>
-      <a
-        href="#"
-        className={`dropdown-toggle ${toggleClassName}`}
-        onClick={(e) => {
-          e.preventDefault();
-          onToggle();
-        }}
-        role="button"
-        aria-haspopup="true"
-        aria-expanded={isOpen}
-      >
-        {label} <span className="caret"></span>
-      </a>
-      <ul className={`dropdown-menu ${menuClassName}`}>{children}</ul>
+    <li className={`dropdown ${className} ${isOpen ? 'is-open' : ''} ${isCurrent ? 'is-current' : ''}`}>
+      <button type="button" onClick={onToggle} aria-expanded={isOpen}>
+        {label} <i className="bi bi-chevron-down"></i>
+      </button>
+      <ul className="dropdown-menu">{children}</ul>
     </li>
   );
 }
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isAffixed, setIsAffixed] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null); // 'experience' | 'language' | null
+  const [openDropdown, setOpenDropdown] = useState(null); // 'gallery' | 'language' | null
   const [language, setLanguage] = useState('en');
-  const isHome = useLocation().pathname === '/';
+  const [isScrolled, setIsScrolled] = useState(() => window.scrollY > SLIM_FROM);
+  const [isIntroPlaying, setIsIntroPlaying] = useState(isIntroPending);
+  const [isIntroCovering, setIsIntroCovering] = useState(isIntroPending); // Until the page starts to show
+  const { pathname } = useLocation();
+  const section = useCurrentSection();
+  const isGalleryPage = pathname === '/photogallery' || pathname === '/videogallery';
+
+  const closeMenu = useCallback(() => {
+    setIsMenuOpen(false);
+    setOpenDropdown(null);
+  }, []);
+
+  const handleIntroReveal = useCallback(() => setIsIntroCovering(false), []);
+
+  const handleIntroDone = useCallback(() => {
+    markIntroSeen();
+    setIsIntroPlaying(false);
+  }, []);
 
   useBodyScrollLock(isMenuOpen);
+  useEscapeKey(closeMenu);
 
-  // Switch to the solid navbar once the page has been scrolled
   useEffect(() => {
-    const handleScroll = () => setIsAffixed(window.scrollY > AFFIX_SCROLL_OFFSET);
+    const handleScroll = () => setIsScrolled(window.scrollY > SLIM_FROM);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -81,128 +93,124 @@ export default function Navbar() {
 
   const toggleDropdown = (name) => setOpenDropdown((current) => (current === name ? null : name));
 
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-    setOpenDropdown(null);
-  };
-
   const handleLanguageChange = (code) => {
     setLanguage(code);
-    setOpenDropdown(null);
+    closeMenu();
     applyTranslateLanguage(code);
   };
 
-  const navClass = [
-    'navbar navbar-default navbar-fixed-top',
-    isHome ? 'navbar-home' : 'navbar-subpage',
-    isAffixed && 'affix',
-    isMenuOpen && 'menu-open',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const linkTo = (hash, label) => (
+    <li className={section === hash.slice(1) ? 'is-current' : ''}>
+      <SectionLink hash={hash} onNavigate={closeMenu}>
+        {label}
+      </SectionLink>
+    </li>
+  );
+
+  const classes = [
+    'navbar',
+    isScrolled ? 'is-slim' : '',
+    isMenuOpen ? 'is-open' : '',
+    isIntroCovering ? 'is-intro' : '',
+  ];
 
   return (
-    <nav id="mainNav" className={navClass}>
-      <div className="container">
-        <div className="navbar-header">
-          <Link className="navbar-brand page-scroll" to="/" onClick={closeMenu}>
-            <span className="nav-brand-text">Melabagan Banquets</span>
-          </Link>
+    <nav className={classes.join(' ')} aria-label="Main">
+      <div className="container navbar-inner">
+        <Link
+          className="navbar-brand notranslate"
+          to="/"
+          onClick={closeMenu}
+          aria-label="Melabagan Banquets home"
+        >
+          <span className="navbar-mark">
+            {/* After the opening, the wreath grows as the page starts to show */}
+            <WreathMark isAnimated={!isIntroCovering} />
+          </span>
+          <span className="navbar-name" aria-hidden="true">
+            <span>Melabagan</span> <span>Banquets</span>
+          </span>
+        </Link>
 
-          <button
-            type="button"
-            className={`navbar-toggle ${isMenuOpen ? '' : 'collapsed'}`}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-expanded={isMenuOpen}
-            aria-controls="main-navbar-collapse"
-          >
-            <span className="sr-only">Toggle navigation</span>
-            <span className="icon-bar"></span>
-            <span className="icon-bar"></span>
-            <span className="icon-bar"></span>
-          </button>
-        </div>
+        <button
+          type="button"
+          className="icon-btn navbar-toggle"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-expanded={isMenuOpen}
+          aria-controls="main-menu"
+          aria-label="Toggle navigation"
+        >
+          <i className={`bi ${isMenuOpen ? 'bi-x-lg' : 'bi-list'}`}></i>
+        </button>
 
-        <div className={`collapse navbar-collapse ${isMenuOpen ? 'in' : ''}`} id="main-navbar-collapse">
-          <ul className="nav navbar-nav navbar-right">
-            <li className="nav-home-item">
-              <SectionLink hash="#page-top" to="/" className="page-scroll" onNavigate={closeMenu}>
+        <div className="navbar-panel" id="main-menu">
+          <ul className="navbar-menu">
+            <li className="menu-only">
+              <SectionLink hash="#page-top" to="/" onNavigate={closeMenu}>
                 Home
               </SectionLink>
             </li>
-            <li>
-              <SectionLink hash="#about" className="page-scroll" onNavigate={closeMenu}>
-                About Us
-              </SectionLink>
-            </li>
-            <li>
-              <SectionLink hash="#features" className="page-scroll" onNavigate={closeMenu}>
-                Features
-              </SectionLink>
-            </li>
+            {linkTo('#events', 'Events')}
+            {linkTo('#about', 'Venue')}
+            {linkTo('#features', 'Features')}
             <NavDropdown
-              label="Experience"
-              isOpen={openDropdown === 'experience'}
-              onToggle={() => toggleDropdown('experience')}
-              toggleClassName="page-scroll"
+              label={<span>Gallery</span>}
+              isOpen={openDropdown === 'gallery'}
+              onToggle={() => toggleDropdown('gallery')}
+              isCurrent={isGalleryPage || section === 'gallery'}
             >
               <li>
-                <Link to="/photogallery" className="page-scroll dropdown-text" onClick={closeMenu}>
+                <Link to="/photogallery" onClick={closeMenu}>
                   Photo Gallery
                 </Link>
               </li>
               <li>
-                <Link to="/videogallery" className="page-scroll dropdown-text" onClick={closeMenu}>
+                <Link to="/videogallery" onClick={closeMenu}>
                   Video Gallery
                 </Link>
               </li>
-              <li>
-                <SectionLink hash="#testimonial" className="page-scroll dropdown-text" onNavigate={closeMenu}>
-                  Guest Reviews
-                </SectionLink>
-              </li>
             </NavDropdown>
-            <li>
-              <SectionLink hash="#findus" className="page-scroll" onNavigate={closeMenu}>
-                Location
-              </SectionLink>
-            </li>
+            {linkTo('#testimonial', 'Reviews')}
+            {linkTo('#findus', 'Location')}
             <NavDropdown
               label={
                 <>
-                  <i className="bi bi-globe nav-lang-icon"></i>{' '}
-                  <span className="lang-text-label">{LANGUAGES.find(({ code }) => code === language).label}</span>
+                  <i className="bi bi-globe"></i> <span>{LANGUAGES.find(({ code }) => code === language).label}</span>
                 </>
               }
               isOpen={openDropdown === 'language'}
               onToggle={() => toggleDropdown('language')}
-              className="lang-dropdown"
-              toggleClassName="lang-dropdown-toggle"
-              menuClassName="lang-menu"
+              className="navbar-language notranslate"
             >
               {LANGUAGES.map(({ code, menuLabel }) => (
                 <li key={code}>
-                  <a
-                    href="#"
-                    className="dropdown-text"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleLanguageChange(code);
-                    }}
+                  <button
+                    type="button"
+                    onClick={() => handleLanguageChange(code)}
+                    aria-current={code === language ? 'true' : undefined}
                   >
                     {menuLabel}
-                  </a>
+                  </button>
                 </li>
               ))}
             </NavDropdown>
-            <li className="nav-cta-item">
-              <SectionLink hash="#contact" className="btn nav-cta-btn" onNavigate={closeMenu}>
+            <li className="navbar-cta">
+              <SectionLink hash="#contact" className="btn btn-red" onNavigate={closeMenu}>
                 Plan Your Event
               </SectionLink>
+            </li>
+            <li className="menu-only navbar-contact">
+              <a href={`tel:${siteConfig.phoneMain}`} className="btn btn-outline">
+                <i className="bi bi-telephone-fill"></i> <span>Call</span>
+              </a>
+              <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                <i className="bi bi-whatsapp"></i> <span>WhatsApp</span>
+              </a>
             </li>
           </ul>
         </div>
       </div>
+      {isIntroPlaying && <LogoIntro onReveal={handleIntroReveal} onDone={handleIntroDone} />}
     </nav>
   );
 }

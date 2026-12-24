@@ -1,29 +1,35 @@
 /*
- * Style entry point. Order matters: later files override earlier ones.
+ * Style entry point. Tokens and base styles come first, then one file per section.
  */
+@import '@fontsource/marcellus/400.css';
+@import '@fontsource/rozha-one/latin-400.css';
+@import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
+@import '@fontsource/tiro-bangla/bengali-400.css';
+@import '@fontsource-variable/anek-latin/index.css';
+@import '@fontsource-variable/anek-devanagari/index.css';
+@import '@fontsource-variable/anek-bangla/index.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 @import 'swiper/css';
 @import 'swiper/css/pagination';
 
-/* Original site theme */
-@import './theme.css';
-
-/* Component and section styles */
+@import './tokens.css';
 @import './base.css';
-@import './header.css';
-@import './subpage-header.css';
+@import './motifs.css';
+@import './logo.css';
+@import './wreath.css';
 @import './navbar.css';
-@import './typography.css';
-@import './modal.css';
-@import './features.css';
-@import './footer.css';
-@import './contact.css';
-@import './chatbox.css';
-@import './photo-gallery.css';
-@import './video-gallery.css';
+@import './hero.css';
+@import './intro.css';
+@import './events.css';
 @import './about.css';
-@import './gallery-showcase.css';
-@import './testimonial.css';
+@import './gallery.css';
+@import './features.css';
+@import './reviews.css';
 @import './find-us.css';
-@import './language-selector.css';
-@import './overrides.css';
+@import './contact.css';
+@import './footer.css';
+@import './info-page.css';
+@import './modal.css';
+@import './cookies.css';
+@import './chatbox.css';
+@import './third-party.css';

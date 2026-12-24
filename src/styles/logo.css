@@ -1,0 +1,89 @@
+.logo {
+  --logo-line: #fff3da;
+  --logo-leaf: var(--marigold);
+  --logo-leaf-shade: var(--marigold-light);
+  --logo-text: #fff;
+  display: block;
+}
+
+.logo-mark {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: var(--logo-line);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo-twig {
+  stroke-width: 2.5;
+}
+
+.logo-twig circle {
+  fill: var(--logo-line);
+}
+
+.logo-leaf {
+  stroke-width: 2.5;
+  transform-box: view-box;
+}
+
+.logo-leaf-light {
+  fill: var(--logo-leaf);
+}
+
+.logo-leaf-dark {
+  fill: var(--logo-leaf-shade);
+}
+
+.logo-name {
+  fill: var(--logo-text);
+  stroke: none;
+  font-family: var(--font-logo);
+  font-size: 64px;
+}
+
+/* Hidden until it is seen */
+.logo-mark.is-waiting {
+  visibility: hidden;
+}
+
+/* Branches grow, leaves open, then the name appears */
+.logo-mark.is-animated .logo-stem {
+  stroke-dasharray: 1;
+  animation: logo-grow 1.2s ease-out both;
+}
+
+.logo-mark.is-animated .logo-leaf {
+  animation: logo-open 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.logo-mark.is-animated .logo-twig {
+  animation: logo-fade 0.5s ease-out both;
+}
+
+.logo-mark.is-animated .logo-name {
+  animation: logo-fade 0.8s 1.2s ease-out both;
+}
+
+@keyframes logo-grow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-open {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes logo-fade {
+  from {
+    opacity: 0;
+  }
+}
